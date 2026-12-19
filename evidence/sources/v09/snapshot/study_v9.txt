@@ -1,0 +1,128 @@
+Synthetic only. TTFT, steady max, other max, span, peak positions, p95 gap, count above 130 ms. Identical seed, jitter by operation order.
+Pressure 200 pairs
+v8 6811.26 158.33 440.59 8445.88 3879.0 352.92 156.0 hits 0
+v9 6741.33 141.25 263.2 8446.36 3875.0 245.01 99.0 hits 0
+no_release 6741.33 141.25 263.2 8446.36 3895.0 245.01 100.0 hits 0
+no_catchup 7387.04 141.25 263.17 8444.04 2989.0 241.81 71.0 hits 0
+ttft paired median -70.391 [-73.877, -67.865] win/tie/loss 200 0 0
+steady paired median -16.97 [-17.5, -16.534] win/tie/loss 200 0 0
+other paired median -177.764 [-179.587, -176.774] win/tie/loss 200 0 0
+span paired median -0.147 [-3.504, 1.578] win/tie/loss 102 0 98
+positions paired median -4.0 [-4.0, -4.0] win/tie/loss 200 0 0
+Burst 100 pairs
+v8 3349.88 0.0 198.95 6416.15 2028.0 168.66 134.0 hits 100
+v9 3349.88 0.0 198.95 6416.15 2028.0 168.66 134.0 hits 100
+ttft paired median 0.0 [0.0, 0.0] win/tie/loss 0 100 0
+steady paired median 0.0 [0.0, 0.0] win/tie/loss 0 100 0
+other paired median 0.0 [0.0, 0.0] win/tie/loss 0 100 0
+span paired median 0.0 [0.0, 0.0] win/tie/loss 0 100 0
+positions paired median 0.0 [0.0, 0.0] win/tie/loss 0 100 0
+stress0 100 pairs
+v8 6397.09 137.96 403.97 7994.89 3879.0 342.73 150.0 hits 0
+v9 6327.14 131.78 243.44 7994.94 3875.0 237.33 75.0 hits 0
+ttft paired median -69.601 [-69.774, -68.74] win/tie/loss 100 0 0
+steady paired median -6.296 [-6.489, -6.113] win/tie/loss 100 0 0
+other paired median -161.063 [-161.584, -160.22] win/tie/loss 100 0 0
+span paired median 0.241 [-0.208, 0.331] win/tie/loss 46 0 54
+positions paired median -4.0 [-4.0, -4.0] win/tie/loss 100 0 0
+stress1 100 pairs
+v8 7216.88 169.22 475.34 8893.36 3879.0 361.24 167.0 hits 0
+v9 7142.41 144.61 286.72 8892.56 3875.0 260.84 132.5 hits 0
+ttft paired median -70.633 [-78.151, -67.06] win/tie/loss 100 0 0
+steady paired median -24.49 [-24.999, -23.576] win/tie/loss 100 0 0
+other paired median -187.765 [-190.745, -185.875] win/tie/loss 100 0 0
+span paired median -3.414 [-9.198, 2.777] win/tie/loss 55 0 45
+positions paired median -4.0 [-4.0, -4.0] win/tie/loss 100 0 0
+stress2 100 pairs
+v8 6794.06 169.75 450.4 8441.89 3879.0 357.64 147.5 hits 0
+v9 6730.72 152.23 275.39 8452.11 3875.0 245.94 113.0 hits 0
+ttft paired median -63.465 [-66.557, -54.018] win/tie/loss 99 0 1
+steady paired median -17.104 [-18.172, -16.274] win/tie/loss 100 0 0
+other paired median -175.285 [-179.72, -171.812] win/tie/loss 100 0 0
+span paired median 8.301 [2.863, 12.112] win/tie/loss 37 0 63
+positions paired median -4.0 [-4.0, -4.0] win/tie/loss 100 0 0
+stress3 100 pairs
+v8 6934.7 192.82 455.65 8597.07 3879.0 371.63 162.0 hits 0
+v9 6868.96 175.85 291.67 8605.3 3875.0 247.68 108.0 hits 0
+ttft paired median -70.96 [-74.471, -66.199] win/tie/loss 100 0 0
+steady paired median -15.984 [-18.584, -14.204] win/tie/loss 82 1 17
+other paired median -170.444 [-175.406, -161.87] win/tie/loss 100 0 0
+span paired median 0.139 [-3.293, 3.45] win/tie/loss 49 0 51
+positions paired median -4.0 [-4.0, -4.0] win/tie/loss 100 0 0
+randomBurst 1000 pairs
+v8 1864.73 0.0 245.52 9261.34 2847.5 184.63 119.0 hits 0
+v9 1864.73 0.0 245.52 9261.34 2847.5 184.63 119.0 hits 0
+unrestricted 2099.22 0.0 248.27 9260.28 2659.0 169.64 88.0 hits 0
+ttft paired median 0.0 [0.0, 0.0] win/tie/loss 0 999 1
+steady paired median 0.0 [0.0, 0.0] win/tie/loss 0 1000 0
+other paired median 0.0 [0.0, 0.0] win/tie/loss 1 999 0
+span paired median 0.0 [0.0, 0.0] win/tie/loss 0 999 1
+positions paired median 0.0 [0.0, 0.0] win/tie/loss 1 999 0
+randomPressure 1000 pairs
+v8 4308.7 218.8 332.52 11444.71 3489.5 252.21 290.0 hits 0
+v9 4308.7 218.8 332.52 11444.71 3489.5 252.21 290.0 hits 0
+unrestricted 4739.67 203.4 291.21 11439.9 3282.5 195.53 246.0 hits 0
+ttft paired median 0.0 [0.0, 0.0] win/tie/loss 0 1000 0
+steady paired median 0.0 [0.0, 0.0] win/tie/loss 0 1000 0
+other paired median 0.0 [0.0, 0.0] win/tie/loss 0 1000 0
+span paired median 0.0 [0.0, 0.0] win/tie/loss 0 1000 0
+positions paired median 0.0 [0.0, 0.0] win/tie/loss 0 1000 0
+separated 500 pairs
+v8 5910.1 160.42 437.77 8582.48 3098.0 341.53 158.0 hits 0
+v9 6049.07 150.89 269.02 8582.98 2730.0 240.95 87.5 hits 0
+unrestricted 6052.47 138.58 260.34 8576.03 2588.5 236.31 61.5 hits 0
+ttft paired median 0.0 [0.0, 0.0] win/tie/loss 154 146 200
+steady paired median -11.053 [-13.257, -9.324] win/tie/loss 338 162 0
+other paired median -165.602 [-169.074, -161.589] win/tie/loss 353 146 1
+span paired median 0.0 [0.0, 0.0] win/tie/loss 192 146 162
+positions paired median -133.0 [-255.0, -10.5] win/tie/loss 276 147 77
+duplicates0 40 pairs
+v8 12095.81 0.0 368.53 16488.89 3674.5 245.59 481.5 hits 0
+v9 12095.81 0.0 368.53 16488.89 3674.5 245.59 481.5 hits 0
+kv 12095.81 0.0 368.53 16488.89 3674.5 245.59 481.5 hits 0
+recompute 12095.81 0.0 368.53 16488.89 3674.5 245.59 481.5 hits 0
+ttft paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+steady paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+other paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+span paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+positions paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+duplicates5 40 pairs
+v8 12095.81 0.0 380.68 15781.59 3584.0 212.65 465.0 hits 40
+v9 12095.81 0.0 380.68 15781.59 3584.0 212.65 465.0 hits 40
+kv 12098.11 0.0 371.48 16232.03 4001.5 217.72 475.5 hits 0
+recompute 12095.81 0.0 368.53 16307.19 3762.5 217.63 473.5 hits 0
+ttft paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+steady paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+other paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+span paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+positions paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+duplicates10 40 pairs
+v8 11552.19 0.0 361.33 15867.8 3696.5 210.22 468.0 hits 40
+v9 11552.19 0.0 361.33 15867.8 3696.5 210.22 468.0 hits 40
+kv 11704.36 0.0 373.56 16380.44 4047.0 210.61 481.0 hits 0
+recompute 12115.34 0.0 361.33 16522.4 3594.5 219.81 478.5 hits 0
+ttft paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+steady paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+other paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+span paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+positions paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+duplicates25 40 pairs
+v8 11358.03 0.0 381.07 15214.34 3814.5 217.56 427.0 hits 40
+v9 11358.03 0.0 381.07 15214.34 3814.5 217.56 427.0 hits 40
+kv 11811.43 0.0 414.29 15891.22 3954.0 241.59 462.5 hits 0
+recompute 11968.06 0.0 400.23 16034.44 3569.0 227.48 467.0 hits 0
+ttft paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+steady paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+other paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+span paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+positions paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+duplicates50 40 pairs
+v8 11241.72 0.0 399.45 15982.13 3705.5 223.16 468.0 hits 21
+v9 11241.72 0.0 399.45 15982.13 3705.5 223.16 468.0 hits 21
+kv 11706.01 0.0 391.38 16239.51 3758.0 230.43 472.0 hits 0
+recompute 12343.01 0.0 376.29 16922.45 3534.5 239.68 456.5 hits 0
+ttft paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+steady paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+other paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+span paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0
+positions paired median 0.0 [0.0, 0.0] win/tie/loss 0 40 0

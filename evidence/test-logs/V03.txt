@@ -1,0 +1,18 @@
+TwoClock_v3
+test_continue_after_eos (test_engine.Tests.test_continue_after_eos) ... ok
+test_no_early_emit (test_engine.Tests.test_no_early_emit) ... ok
+test_oracle (test_engine.Tests.test_oracle) ... ok
+test_pressure (test_engine.Tests.test_pressure) ... ok
+test_thresholds (test_engine.Tests.test_thresholds) ... ok
+test_burst_unchanged (test_practice.PracticeTests.test_burst_unchanged) ... ok
+test_fifo (test_practice.PracticeTests.test_fifo) ... ok
+test_incumbents (test_practice.PracticeTests.test_incumbents) ... ok
+test_pacing (test_practice.PracticeTests.test_pacing) ... ok
+test_public_replays (test_practice.PracticeTests.test_public_replays) ... ok
+test_rank (test_practice.PracticeTests.test_rank) ... ok
+test_recovery (test_practice.PracticeTests.test_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.662s
+
+OK

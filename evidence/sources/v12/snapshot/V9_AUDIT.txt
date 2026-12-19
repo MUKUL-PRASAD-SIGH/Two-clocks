@@ -1,0 +1,58 @@
+burst baseline guards True median of replay maxima outside steady 352.96
+burst ablation guards True median of replay maxima outside steady 194.64
+burst optimized guards True median of replay maxima outside steady 203.43
+burst safe guards True median of replay maxima outside steady 194.82
+burst kv guards True median of replay maxima outside steady 190.18
+pressure baseline guards True median of replay maxima outside steady 420.3
+pressure ablation guards True median of replay maxima outside steady 419.77
+pressure optimized guards True median of replay maxima outside steady 263.59
+pressure safe guards True median of replay maxima outside steady 277.4
+pressure kv guards True median of replay maxima outside steady 427.49
+9120 token positions agree with the archived local V1 reference
+Median host-ready decode 128 eager 44.717 ms
+Median host-ready decode 128 piecewise 19.858 ms
+Median host-ready decode 512 eager 41.012 ms
+Median host-ready decode 512 piecewise 21.78 ms
+Median host-ready decode 768 eager 36.288 ms
+Median host-ready decode 768 piecewise 23.175 ms
+Prefix 128 median fork and recompute ms 2.29 41.67 
+Prefix 256 median fork and recompute ms 2.29 74.91 
+Prefix 384 median fork and recompute ms 2.37 106.24 
+Prefix 512 median fork and recompute ms 2.39 139.85 
+Prefix 640 median fork and recompute ms 2.35 169.6 
+Prior tokens 0 median paired savings per silent chunk in ms 1.851
+Prior tokens 128 median paired savings per silent chunk in ms 2.035
+Prior tokens 512 median paired savings per silent chunk in ms 2.072
+BURST ms or MiB. Raw unrounded values decide.
+Metric                  FIFO     V8 live   V9 live   V8 old    V8 KV     V9 KV     Gate
+makespan_ms          12417.945  6364.588  6244.507  6091.518  6747.005  6894.728 MISS
+ttft_p95_ms           8480.516  3457.273  3359.429  3316.703  3486.494  3624.721 MISS
+peak_allocated_mib    3043.636  3027.948  3027.948  3027.948  3042.233  3042.233 PASS
+burst_max_gap_ms       352.960   194.643   203.432   183.580   190.182   194.820 MISS
+V8 ttft_p95_ms [3538.762, 3434.914, 3457.273]
+V9 ttft_p95_ms [3329.18, 3359.429, 3545.988]
+V9 primary as percent FIFO 39.61
+swaps [0, 0, 0]
+catchups [0, 0, 0]
+holds [0, 0, 0]
+releases [0, 0, 0]
+projected [24, 24, 24]
+PRESSURE ms or MiB. Raw unrounded values decide.
+Metric                  FIFO     V8 live   V9 live   V8 old    V8 KV     V9 KV     Gate
+makespan_ms          14517.920  8422.083  8462.482  8264.043  8334.198  8400.669 MISS
+ttft_p95_ms          13048.260  6752.928  6715.657  6579.504  6643.490  6671.192 MISS
+worst_gap_p95_ms       433.770   170.036   139.236   143.676   146.161   131.683 PASS
+peak_allocated_mib    3057.870  3083.373  3083.264  3083.373  3083.373  3083.264 PASS
+delayed_max_ms         420.303   419.772   263.590   422.121   427.486   277.404 PASS
+V8 worst_gap_p95_ms [170.036, 144.523, 171.45]
+V9 worst_gap_p95_ms [131.625, 151.603, 139.236]
+V9 primary as percent FIFO 32.1
+swaps [23, 23, 23]
+catchups [14, 14, 14]
+holds [0, 0, 0]
+releases [4, 4, 4]
+projected [0, 0, 0]
+130 ms stretch goal False
+Separate FIFO comparison peak_allocated_mib 0.8304 %
+Separate FIFO comparison delayed_max_ms -37.2857 %
+V8 LEADS. V9 did not clear every requirement.

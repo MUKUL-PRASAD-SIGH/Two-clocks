@@ -1,0 +1,108 @@
+burst baseline guards True median of replay maxima outside steady 418.97
+burst optimized guards True median of replay maxima outside steady 135.21
+burst ablation guards True median of replay maxima outside steady 159.2
+burst v8 guards True median of replay maxima outside steady 190.23
+burst v9 guards True median of replay maxima outside steady 193.62
+burst v10a guards True median of replay maxima outside steady 191.57
+burst v10b guards True median of replay maxima outside steady 189.03
+burst v10c guards True median of replay maxima outside steady 168.51
+burst v11 guards True median of replay maxima outside steady 160.72
+burst unpaired guards True median of replay maxima outside steady 174.34
+pressure baseline guards True median of replay maxima outside steady 429.6
+pressure optimized guards True median of replay maxima outside steady 200.2
+pressure ablation guards True median of replay maxima outside steady 193.18
+pressure v8 guards True median of replay maxima outside steady 445.27
+pressure v9 guards True median of replay maxima outside steady 244.29
+pressure v10a guards True median of replay maxima outside steady 430.37
+pressure v10b guards True median of replay maxima outside steady 411.39
+pressure v10c guards True median of replay maxima outside steady 241.83
+pressure v11 guards True median of replay maxima outside steady 245.82
+pressure unpaired guards True median of replay maxima outside steady 200.73
+18240 token positions agree with the archived local V1 reference
+199 additional output positions agree with isolated execution
+Separate profile optimized p4 2 to 3 gap 199.787 ms
+silent 4 calls. Host and stream ms (overlap) 92.477 116.777
+prefill 1 calls. Host and stream ms (overlap) 59.093 34.855
+decode 2 calls. Host and stream ms (overlap) 47.85 47.804
+fork 0 calls. Host and stream ms (overlap) 0 0
+Separate profile ablation p2 2 to 3 gap 192.816 ms
+silent 4 calls. Host and stream ms (overlap) 133.245 133.497
+prefill 1 calls. Host and stream ms (overlap) 35.124 34.951
+decode 1 calls. Host and stream ms (overlap) 24.215 24.194
+fork 0 calls. Host and stream ms (overlap) 0 0
+Median host-ready decode 128 eager 34.627 ms
+Median host-ready decode 128 piecewise 19.887 ms
+Median host-ready decode 512 eager 40.615 ms
+Median host-ready decode 512 piecewise 21.589 ms
+Median host-ready decode 768 eager 34.607 ms
+Median host-ready decode 768 piecewise 22.998 ms
+Prefix 128 median fork and recompute ms 2.21 41.19 
+Prefix 256 median fork and recompute ms 2.23 72.77 
+Prefix 384 median fork and recompute ms 2.37 106.76 
+Prefix 512 median fork and recompute ms 2.58 143.43 
+Prefix 640 median fork and recompute ms 2.3 172.22 
+Prior tokens 0 median paired savings per silent chunk in ms 2.002
+Prior tokens 128 median paired savings per silent chunk in ms 2.227
+Prior tokens 512 median paired savings per silent chunk in ms 4.423
+BURST ms or MiB, lower wins. Gate uses unrounded values.
+Metric                     FIFO         V8         V9       V10A       V10B       V10C        V11   Eager128   Unpaired        V12      Limit Status and best prior source
+makespan_ms           11719.002   6199.719   6248.979   6182.212   6307.902   6125.129   6083.713   5695.848   6422.295   5491.763   5991.829 WIN practice_v10b.json -8.346%
+ttft_p95_ms            8160.731   3264.651   3346.357   3290.145   3409.526   3269.270   3079.462   3036.658   3114.407   2853.813   3037.703 WIN practice_v11.json / ablation -6.054%
+peak_allocated_mib     3043.636   3027.948   3027.948   3027.948   3027.538   3027.538   3020.775   3002.129   3034.217   3011.887   3020.775 WIN v11 live -0.294%
+burst_max_gap_ms        418.972    190.231    193.622    191.575    189.029    168.507    160.723    159.198    174.343    135.211    160.723 WIN v11 live -15.873%
+Exact fraction 1.0 ratio to FIFO 34.97% public latency formula 20
+V12 primary trials [2778.676, 2853.813, 2882.556]
+redirects [4, 4, 4]
+swaps [0, 0, 0]
+catchups [0, 0, 0]
+holds [0, 0, 0]
+releases [0, 0, 0]
+shared_commits [48, 48, 48]
+finish_barriers [0, 0, 0]
+peak_active [8, 8, 8]
+resident_positions [1256, 1256, 1256]
+PRESSURE ms or MiB, lower wins. Gate uses unrounded values.
+Metric                     FIFO         V8         V9       V10A       V10B       V10C        V11   Eager128   Unpaired        V12      Limit Status and best prior source
+makespan_ms           13861.165   8297.103   8314.654   8270.939   8148.445   8289.202   8321.042   8283.319   7998.700   7990.396   8084.955 WIN practice_v10b.json / v9_control -1.170%
+ttft_p95_ms           12478.154   6657.622   6565.978   6624.942   6503.086   6545.339   6602.871   6893.259   6654.476   6652.077   6390.289 MISS practice_v10b.json / v9_control +4.097%
+worst_gap_p95_ms        425.640    155.169    136.162    145.931    141.455    133.738    136.815    137.749    114.788    114.979    126.387 WIN practice_v11 (1).json / unpaired -9.026%
+peak_allocated_mib     3057.870   3083.373   3083.264   3083.291   3083.373   3083.264   3083.264   3048.373   3058.158   3058.158   3057.870 MISS practice.json / baseline +0.009%
+delayed_max_ms          429.601    445.267    244.293    430.371    411.395    241.827    245.816    193.178    200.731    200.199    237.919 WIN practice_v11.json -15.854%
+Exact fraction 1.0 ratio to FIFO 27.01% public latency formula 20
+V12 primary trials [113.955, 116.027, 114.979]
+redirects [0, 0, 0]
+swaps [30, 30, 30]
+catchups [20, 20, 20]
+holds [12, 12, 12]
+releases [0, 0, 0]
+shared_commits [0, 0, 0]
+finish_barriers [0, 0, 0]
+peak_active [8, 8, 8]
+resident_positions [2600, 2600, 2600]
+Below 130 ms True
+V12 wins/ties/losses vs v8 live 9 0 0
+V12 wins/ties/losses vs v9 live 8 0 1
+V12 wins/ties/losses vs v10a live 8 0 1
+V12 wins/ties/losses vs v10b live 8 0 1
+V12 wins/ties/losses vs v10c live 8 0 1
+V12 wins/ties/losses vs v11 live 8 0 1
+V12 wins/ties/losses vs practice.json 8 0 1
+V12 wins/ties/losses vs practice_v10a.json 9 0 0
+V12 wins/ties/losses vs practice_v10b.json 8 0 1
+V12 wins/ties/losses vs practice_v10c (1).json 8 0 1
+V12 wins/ties/losses vs practice_v10c.json 9 0 0
+V12 wins/ties/losses vs practice_v11 (1).json 9 0 0
+V12 wins/ties/losses vs practice_v11.json 8 0 1
+V12 wins/ties/losses vs practice_v2.json 9 0 0
+V12 wins/ties/losses vs practice_v4.json 8 0 1
+V12 wins/ties/losses vs practice_v5.json 9 0 0
+V12 wins/ties/losses vs practice_v6.json 9 0 0
+V12 wins/ties/losses vs practice_v7.json 9 0 0
+V12 wins/ties/losses vs practice_v8.json 8 0 1
+V12 wins/ties/losses vs practice_v9.json 9 0 0
+Legacy V8/V9 checks 8 of 9
+Optimized versions and six live controls 7 strict wins of 9
+Including 50 extra archived controls. Strict wins 7 / 9. Ties 0 Misses 2
+Strict exceptions ['pressure/ttft_p95_ms MISS', 'pressure/peak_allocated_mib MISS'] other checks []
+HOLD. Retain V8 under the private rule. Review all misses.
+Negative latency/memory deltas favor V12. Intervals require 10 or more independent sessions.

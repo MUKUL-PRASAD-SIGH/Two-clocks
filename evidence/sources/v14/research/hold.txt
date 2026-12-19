@@ -1,0 +1,12 @@
+runs 1500 tokens 609474
+V12 parking, cuts, delayed >185, steady >130 0 0 444 444
+V13 parking, cuts, delayed >185, steady >130 1 0 444 444
+V14 parking, cuts, delayed >185, steady >130 1 1 444 444
+vs V12 ttft 0 499 1 0.0 161.08751690811278
+vs V12 span 0 499 1 0.0 19.14772401146365
+vs V12 steady 0 500 0 0.0 0.0
+vs V12 other 0 500 0 0.0 0.0
+vs V13 ttft 0 499 1 0.0 20.891331191019162
+vs V13 span 1 499 0 -16.885156314933738 0.0
+vs V13 steady 0 500 0 0.0 0.0
+vs V13 other 0 500 0 0.0 0.0

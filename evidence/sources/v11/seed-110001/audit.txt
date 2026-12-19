@@ -1,0 +1,43 @@
+dup0 20 [('pairs', [0, 0, 0, 0]), ('extra_service', [0, 0, 0, 0]), ('barriers', [0, 0, 0, 0]), ('reserves', [0, 0, 0, 0])]
+ttft_p95_ms 12629.95 12515.24 0.92 1
+makespan_ms 16229.14 16078.87 0.93 1
+all_gap_max_ms 457.02 464.48 -1.6 1
+peak_allocated_mib 3073.01 3073.01 0.0 0
+dup5 20 [('pairs', [1, 1, 1, 1]), ('extra_service', [0, 0, 0, 0]), ('barriers', [0, 0, 0, 0]), ('reserves', [0, 0, 0, 0])]
+ttft_p95_ms 11282.42 12553.1 -10.12 4
+makespan_ms 15139.67 15379.79 -1.56 4
+all_gap_max_ms 463.33 449.94 2.98 1
+peak_allocated_mib 3073.37 3080.01 -0.22 4
+dup10 20 [('pairs', [2, 2, 2, 2]), ('extra_service', [0, 0, 0, 0]), ('barriers', [0, 0, 0, 0]), ('reserves', [0, 0, 0, 0])]
+ttft_p95_ms 9498.15 12375.41 -23.25 4
+makespan_ms 14223.48 14839.36 -4.15 4
+all_gap_max_ms 445.65 441.13 1.02 2
+peak_allocated_mib 3073.37 3083.51 -0.33 4
+dup25 20 [('pairs', [5, 5, 5, 5]), ('extra_service', [0, 0, 0, 0]), ('barriers', [0, 0, 0, 0]), ('reserves', [0, 0, 0, 0])]
+ttft_p95_ms 6717.4 12122.97 -44.59 4
+makespan_ms 12412.69 14484.12 -14.3 4
+all_gap_max_ms 338.7 453.37 -25.29 4
+peak_allocated_mib 3073.45 3087.01 -0.44 4
+dup50 20 [('pairs', [10, 10, 10, 10]), ('extra_service', [0, 0, 0, 0]), ('barriers', [0, 0, 0, 0]), ('reserves', [0, 0, 0, 0])]
+ttft_p95_ms 4385.59 9323.45 -52.96 4
+makespan_ms 7575.57 14562.79 -47.98 4
+all_gap_max_ms 168.35 430.48 -60.89 3
+peak_allocated_mib 3025.25 3067.76 -1.39 4
+unequal 18 [('pairs', [0, 0, 0, 0]), ('extra_service', [13, 10, 12, 12]), ('barriers', [9, 12, 9, 11]), ('reserves', [2, 8, 3, 5])]
+ttft_p95_ms 6562.53 6723.73 -2.4 4
+makespan_ms 9216.05 9323.72 -1.15 4
+worst_gap_p95_ms 145.26 136.81 6.17 0
+all_gap_max_ms 246.39 244.51 0.77 1
+peak_allocated_mib 3040.9 3040.9 0.0 0
+random_burst 12 [('pairs', [0, 0, 0, 0]), ('extra_service', [0, 0, 0, 0]), ('barriers', [0, 0, 0, 0]), ('reserves', [0, 0, 0, 0])]
+ttft_p95_ms 1245.42 1139.38 9.31 1
+makespan_ms 8656.16 8514.76 1.66 1
+all_gap_max_ms 204.94 205.83 -0.44 2
+peak_allocated_mib 3033.28 3031.5 0.06 1
+random_pressure 19 [('pairs', [0, 0, 0, 0]), ('extra_service', [0, 0, 0, 0]), ('barriers', [0, 0, 0, 0]), ('reserves', [0, 0, 0, 0])]
+ttft_p95_ms 5618.5 5621.11 -0.05 2
+makespan_ms 14138.34 14182.11 -0.31 2
+worst_gap_p95_ms 215.74 209.74 2.86 0
+all_gap_max_ms 421.13 419.54 0.38 1
+peak_allocated_mib 3066.1 3066.1 0.0 0
+35232

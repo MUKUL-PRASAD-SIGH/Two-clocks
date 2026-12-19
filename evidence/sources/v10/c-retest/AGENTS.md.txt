@@ -1,0 +1,74 @@
+# TwoClock | Codex handoff and repository instructions
+
+Use this file at the Git repository root, beside README.md. If the repository already has an AGENTS.md, preserve its instructions and merge the relevant sections. Apply these instructions to the entire project.
+
+## 1. Start here
+
+Build and maintain the private IICPC Winter AI Hackathon 2026 project **Drafts on Two Clocks**. The task is to serve Qwen2.5-1.5B with exact greedy output while reducing first-token delay for arrivals and token gaps for ongoing streams. The participant is working individually and must understand every submitted line.
+
+**V10-C retest complete, 18 December 2026.** Read V10_STATUS.md and V10_REPEAT_AUDIT.txt. Develop V11 from C. Preserve its Burst path, profile the delayed Pressure gap separately, and retain B for Burst comparisons. Keep V8 as incumbent and retain all four V10 records and all existing checks. No automatic Git actions. Previous records follow.
+
+**V9 measured, 17 December 2026.** Read V9_STATUS.md and V9_AUDIT.txt. Five misses keep V8 ahead. Preserve both V9 receipt copies and V6 rollback. Review the six-turn Burst interruption before changing the scheduler. Keep all existing approval gates. Earlier records follow.
+
+**V8 measured. V8 leads the public comparison.** Review V8_STATUS.md, V8_AUDIT.txt and V8_CHECK.txt. Preserve V6 as fallback and the original results/practice_v8.json. Eight medians improved and one tied. Verify organizer acceptance of the duplicate path before final use. The 130 ms stretch goal remains open.
+
+**V7 measured.** Read V7_STATUS.md, V7_AUDIT.txt and trace_v7.txt first. Preserve the archived V7 and V6 snapshots. Pressure steady gap improved 6.72% but remains 26.47 ms above target. Repeat paired Burst measurements before promoting V7 globally. The new rule never fired on Burst. Do not attribute timing differences to that intervention without further evidence.
+
+**V6 measured, 17 December 2026.** Read V6_STATUS.md and V6_AUDIT.txt first. The local audit passed all 24 trials. Preserve results/practice_v6.json and the matching notebook. V6 leads on eight of nine public medians, but steady Pressure gaps rose 6.53% versus paired V5. Keep V5 for rollback. Run python -B inspect_pressure_v6.py to examine the repeatable stall. Isolate future scheduling experiments from this measured build.
+
+On opening a new workspace:
+
+1. Run the read-only checks below. Verify the intended owner, repository, branch, visibility and existing work. Do not paste credentials or URLs containing credentials into chat.
+2. If the checkout already contains files, compare them with the incoming snapshot. Keep unrelated files and user edits. Do not flatten a second project directory over the first.
+3. For an empty checkout, copy the contents of the supplied source bundle directly to the repository root, including .gitignore. Preserve the checkout’s .git directory. Do not initialize a nested repository. If only this document is available, request the V7 bundle and archived results before claiming a working implementation.
+4. Run the CPU checks below, review changes and stop at the approval gate. No automatic commits or pushes.
+
+```sh
+git status --short --branch
+git branch --show-current
+git remote
+git log -3 --oneline
+```
+
+An empty repository has no commit log yet. Earlier local snapshots d460931 (V1) and ee2869d (V2) belong to the previous workspace. The source bundle contains files only. Do not assume these commits exist in the new repository.
+
+## 2. Mandatory review before each commit and push
+
+The owner requires a fresh approval for every commit and a separate approval for every push. This is an instruction to Codex, not a PIN or an enforced GitHub security control. Never ask for a password, PIN, token, or recovery code. Do not bypass approval through another tool, API, hook, or background job.
+
+Before a commit, present this checklist in chat and wait:
+
+- [ ] Confirm repository, private visibility, current branch and base commit or empty branch.
+- [ ] List every added, modified, renamed and deleted path, including untracked files intended for this commit.
+- [ ] Explain the change, risks, and any effects on inference or timings.
+- [ ] Show test results, skipped checks and unresolved failures.
+- [ ] Review the exact diff, including notebook cells, embedded archives and output files, for secrets, personal data, weights and unrelated content.
+- [ ] Show the proposed commit message and ask for **APPROVE COMMIT**.
+
+Stage only the reviewed paths. Recheck the staged diff before committing. A change in scope or file contents cancels the approval. One approval covers one commit. Do not amend or rewrite history without separate authorization.
+
+Before pushing, show the destination owner/repository, branch, exact commit SHA(s), remote status and visibility. Wait for **APPROVE PUSH** for that specific push. Never force-push. Do not merge, delete branches, change visibility, publish a release or change permissions without separate explicit approval. If the remote has diverged, stop and explain.
+
+## 3. Current file placement and next steps
+
+Use TwoClock_v10 as the project root. Preserve results/practice_v1.json, results/practice_v8.json and results/practice_v9.json. Never replace them with new measurements. Use notebooks/ for the three T4 candidates and the CPU comparison. Root submission.py defaults to C. Keep each notebook’s source synchronized with its fixed policy.
+
+## 4. Contract and controls
+
+The judge supplies context.target, device, eos_id and max_active. Use fresh factory state for every trial. Admit at most eight requests. Accept arrivals once, queue overflow and continue on empty arrivals. Emit Python integers immediately inside step, including EOS through the full budget. Use the lowest ID on ties. The cap is eight commits per request per step, and this candidate uses at most seven. Never inspect hidden labels, future arrivals, workload identity, historical outputs or oracle data from the adapter. No cross-trial prompt cache or outbound inference. Test 1–768 input tokens and 1–64 generated tokens, repeated prefixes and irregular arrivals.
+
+See README.md for arm mapping. All full arms use the V8 feature path. Confirm organizer eligibility. The adapter never sees benchmark labels. The offline audit alone inspects the specific prior interruption.
+
+## 5. Result intake
+
+1. Run python -B -m unittest -q. Expect 49 tests. Verify 30 trials per candidate and inspect every miss.
+2. Preserve unmodified receipts under distinct filenames. Use rank_v10.py across all candidates and independent repeats. A failed comparison keeps V8 ahead.
+3. Update the evidence and handoff after measurements. Preserve existing review requirements.
+
+## 6. Release criteria
+
+- The README must contain setup, one reproduction command, design entry points, variant definitions, results provenance, limitations, third-party credits and AI assistance disclosure. Keep future work distinct from completed measurements.
+- The participant must write and type the technical narrative and interpretation. Codex may check calculations and file placement. The report must cover hypothesis, design, measurements, analysis of a real change and limitation, contributions and AI assistance. Link raw JSON and include exact fractions, latency metrics, makespan and peak memory.
+- Verify a clean checkout on the pinned runtime. Confirm required paths README.md, submission.py, requirements.txt, report.pdf and results/practice.json. Do not create empty placeholders for missing evidence.
+- Registration is individual. General rules require privacy through the deadline, while the track brief requests a public repository before it. Keep private pending organizer clarification and explicit owner approval. Submission window in the supplied rules is 23 December 2026 at 00:00 through 29 December 2026 at 23:59 IST. Check organizer updates before release.
+- After the approved final push, verify the remote SHA and give the participant the repository URL and full commit SHA. Do not submit externally on their behalf without authorization.

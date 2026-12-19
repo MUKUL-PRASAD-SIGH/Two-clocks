@@ -1,0 +1,24 @@
+s3 36 37 170.021 ms
+s3 elapsed 0.0 forward 201 bonus counter 3
+p0 elapsed 23.34 forward 202 bonus counter 4
+p3 elapsed 47.139 forward 203 bonus counter 4
+s0 elapsed 109.639 forward 205 bonus counter 4
+s1 elapsed 129.754 forward 206 bonus counter 4
+s2 elapsed 149.877 forward 207 bonus counter 4
+s3 elapsed 170.021 forward 208 bonus counter 4
+s3 36 37 163.496 ms
+s3 elapsed 0.0 forward 201 bonus counter 3
+p0 elapsed 23.138 forward 202 bonus counter 4
+p3 elapsed 46.383 forward 203 bonus counter 4
+s0 elapsed 102.419 forward 205 bonus counter 4
+s1 elapsed 122.906 forward 206 bonus counter 4
+s2 elapsed 143.409 forward 207 bonus counter 4
+s3 elapsed 163.496 forward 208 bonus counter 4
+s3 36 37 163.775 ms
+s3 elapsed 0.0 forward 201 bonus counter 3
+p0 elapsed 23.095 forward 202 bonus counter 4
+p3 elapsed 46.318 forward 203 bonus counter 4
+s0 elapsed 102.361 forward 205 bonus counter 4
+s1 elapsed 123.076 forward 206 bonus counter 4
+s2 elapsed 143.486 forward 207 bonus counter 4
+s3 elapsed 163.775 forward 208 bonus counter 4

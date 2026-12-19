@@ -1,0 +1,21 @@
+mixed
+queue 1 active 200 TTFT >10% worse 56 TTFT ratio mean 1.1495 steady wins 200 steady losses 0 other wins 195
+queue 2 active 195 TTFT >10% worse 51 TTFT ratio mean 1.1259 steady wins 191 steady losses 0 other wins 192
+queue 3 active 185 TTFT >10% worse 40 TTFT ratio mean 1.0905 steady wins 181 steady losses 0 other wins 184
+queue 4 active 170 TTFT >10% worse 26 TTFT ratio mean 1.0451 steady wins 167 steady losses 0 other wins 169
+queue 5 active 154 TTFT >10% worse 13 TTFT ratio mean 1.0217 steady wins 150 steady losses 0 other wins 154
+queue 6 active 142 TTFT >10% worse 5 TTFT ratio mean 1.0067 steady wins 137 steady losses 0 other wins 142
+random
+queue 1 active 20 TTFT >10% worse 7 TTFT ratio mean 1.0081 steady wins 3 steady losses 0 other wins 11
+queue 2 active 4 TTFT >10% worse 1 TTFT ratio mean 1.0004 steady wins 2 steady losses 0 other wins 2
+queue 3 active 0 TTFT >10% worse 0 TTFT ratio mean 1.0 steady wins 0 steady losses 0 other wins 0
+queue 4 active 0 TTFT >10% worse 0 TTFT ratio mean 1.0 steady wins 0 steady losses 0 other wins 0
+queue 5 active 0 TTFT >10% worse 0 TTFT ratio mean 1.0 steady wins 0 steady losses 0 other wins 0
+queue 6 active 0 TTFT >10% worse 0 TTFT ratio mean 1.0 steady wins 0 steady losses 0 other wins 0
+public
+queue 1 active 20 TTFT >10% worse 0 TTFT ratio mean 0.9901 steady wins 20 steady losses 0 other wins 20
+queue 2 active 20 TTFT >10% worse 0 TTFT ratio mean 0.9901 steady wins 20 steady losses 0 other wins 20
+queue 3 active 20 TTFT >10% worse 0 TTFT ratio mean 0.9901 steady wins 20 steady losses 0 other wins 20
+queue 4 active 20 TTFT >10% worse 0 TTFT ratio mean 0.9901 steady wins 20 steady losses 0 other wins 20
+queue 5 active 20 TTFT >10% worse 0 TTFT ratio mean 0.9901 steady wins 20 steady losses 0 other wins 20
+queue 6 active 20 TTFT >10% worse 0 TTFT ratio mean 0.9901 steady wins 20 steady losses 0 other wins 20

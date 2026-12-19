@@ -1,0 +1,54 @@
+burst baseline guards True median of replay maxima outside steady 425.35
+burst ablation guards True median of replay maxima outside steady 186.81
+burst optimized guards True median of replay maxima outside steady 183.58
+burst v6 guards True median of replay maxima outside steady 189.34
+burst v7 guards True median of replay maxima outside steady 196.77
+pressure baseline guards True median of replay maxima outside steady 349.82
+pressure ablation guards True median of replay maxima outside steady 416.78
+pressure optimized guards True median of replay maxima outside steady 422.12
+pressure v6 guards True median of replay maxima outside steady 479.73
+pressure v7 guards True median of replay maxima outside steady 464.03
+9120 token positions agree with the archived local V1 reference
+Median host-ready decode 128 eager 38.424 ms
+Median host-ready decode 128 piecewise 20.111 ms
+Median host-ready decode 512 eager 33.612 ms
+Median host-ready decode 512 piecewise 21.789 ms
+Median host-ready decode 768 eager 34.352 ms
+Median host-ready decode 768 piecewise 23.168 ms
+Prefix 128 median fork and recompute ms 2.41 41.02 
+Prefix 256 median fork and recompute ms 2.1 70.44 
+Prefix 384 median fork and recompute ms 2.2 101.63 
+Prefix 512 median fork and recompute ms 2.36 133.74 
+Prefix 640 median fork and recompute ms 3.19 209.41 
+Prior tokens 0 median paired savings per silent chunk in ms 2.705
+Prior tokens 128 median paired savings per silent chunk in ms 1.677
+Prior tokens 512 median paired savings per silent chunk in ms 1.801
+BURST ms or MiB. Comparisons use unrounded values.
+Metric                       FIFO         V6         V7         V8   Old best   Result
+makespan_ms             11392.574   6581.141   6602.437   6091.518   6487.980     PASS
+ttft_p95_ms              8018.673   3334.129   3383.308   3316.703   3348.643     PASS
+peak_allocated_mib       3043.636   3042.424   3042.233   3027.948   3042.233     PASS
+burst_max_gap_ms          425.353    189.336    196.773    183.580    193.052     PASS
+V6 ttft_p95_ms [3231.485, 3334.129, 3510.639]
+V7 ttft_p95_ms [3502.593, 3327.055, 3383.308]
+V8 ttft_p95_ms [3316.703, 3321.523, 3256.695]
+Skipped output projections [14, 14, 14]
+Projected duplicate tokens [24, 24, 24]
+V8 without duplicate reuse {'exact_fraction': 1.0, 'makespan_ms': 6687.109605999922, 'ttft_p95_ms': 3476.0940379999374, 'peak_allocated_mib': 3042.23291015625, 'burst_max_gap_ms': 186.81463899997652}
+V8 primary as percent of FIFO 41.36
+PRESSURE ms or MiB. Comparisons use unrounded values.
+Metric                       FIFO         V6         V7         V8   Old best   Result
+makespan_ms             13481.268   8478.057   8481.946   8264.043   8324.095     PASS
+ttft_p95_ms             11935.174   6839.020   6830.264   6579.504   6671.064     PASS
+worst_gap_p95_ms          358.716    170.501    147.938    143.676    156.472     PASS
+peak_allocated_mib       3057.870   3083.373   3083.373   3083.373   3083.373     PASS
+delayed_max_ms            349.824    479.733    464.032    422.121    432.765     PASS
+V6 worst_gap_p95_ms [178.946, 164.536, 170.501]
+V7 worst_gap_p95_ms [193.703, 146.017, 147.938]
+V8 worst_gap_p95_ms [159.331, 142.804, 143.676]
+Skipped output projections [36, 36, 36]
+Projected duplicate tokens [0, 0, 0]
+V8 without duplicate reuse {'exact_fraction': 1.0, 'makespan_ms': 8415.387034999982, 'ttft_p95_ms': 6689.543033000032, 'worst_gap_p95_ms': 151.35105299998486, 'peak_allocated_mib': 3083.373046875, 'delayed_max_ms': 416.7838740000889}
+V8 primary as percent of FIFO 40.05
+130 ms stretch goal met False
+V8 passes the nine-metric public comparison.

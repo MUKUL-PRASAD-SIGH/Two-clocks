@@ -1,0 +1,20 @@
+burst nonfinal prompt chunks [14, 14, 14]
+makespan_ms historical excess ms 245.002 optimistic ms per skip needed 17.5
+ttft_p95_ms historical excess ms 144.32 optimistic ms per skip needed 10.309
+0 ms per skip gives illustrative makespan 6732.98
+1 ms per skip gives illustrative makespan 6718.98
+2 ms per skip gives illustrative makespan 6704.98
+4 ms per skip gives illustrative makespan 6676.98
+8 ms per skip gives illustrative makespan 6620.98
+16 ms per skip gives illustrative makespan 6508.98
+18 ms per skip gives illustrative makespan 6480.98
+pressure nonfinal prompt chunks [36, 36, 36]
+makespan_ms historical excess ms 0.0 optimistic ms per skip needed 0.0
+ttft_p95_ms historical excess ms 0.0 optimistic ms per skip needed 0.0
+0 ms per skip gives illustrative makespan 8324.09
+1 ms per skip gives illustrative makespan 8288.09
+2 ms per skip gives illustrative makespan 8252.09
+4 ms per skip gives illustrative makespan 8180.09
+8 ms per skip gives illustrative makespan 8036.09
+16 ms per skip gives illustrative makespan 7748.09
+18 ms per skip gives illustrative makespan 7676.09

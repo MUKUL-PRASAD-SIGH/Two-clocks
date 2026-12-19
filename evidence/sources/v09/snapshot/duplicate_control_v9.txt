@@ -1,0 +1,7 @@
+Exact prompt and budget, same replay synthetic only. Fully populated response table is an optimistic storage/control model.
+rate repeated_requests observed_feature_hits offline_complete_hits int32_payload_B hidden_payload_B
+0 0 0 0 0 0
+5 40 40 40 5612 4310016
+10 80 40 80 10940 8401920
+25 200 40 200 26948 20696064
+50 400 21 400 53524 41106432

@@ -1,0 +1,13 @@
+{'gpu': 'Tesla T4', 'torch': '2.12.0+cu126', 'transformers': '5.15.1', 'target_revision': '8faed761d45a263340a0528343f099c05c9a4323'} {'burst': [['baseline', 'v5', 'optimized', 'ablation'], ['optimized', 'ablation', 'v5', 'baseline'], ['ablation', 'baseline', 'optimized', 'v5']], 'pressure': [['baseline', 'v5', 'optimized', 'ablation'], ['optimized', 'ablation', 'v5', 'baseline'], ['ablation', 'baseline', 'optimized', 'v5']]}
+burst ablation order 0 TTFT 3348.64 worst b3 1 186.44 old interval -
+burst ablation order 1 TTFT 3254.58 worst b3 1 193.05 old interval -
+burst ablation order 0 TTFT 3401.9 worst b3 1 194.77 old interval -
+burst optimized order 0 TTFT 3492.75 worst b5 1 195.61 old interval -
+burst optimized order 1 TTFT 3492.96 worst b7 1 229.05 old interval -
+burst optimized order 0 TTFT 3678.83 worst b5 1 209.07 old interval -
+pressure ablation order 0 TTFT 6966.61 worst s0 38 174.13 old interval 173.02
+pressure ablation order 0 TTFT 6817.48 worst s0 17 167.74 old interval 165.06
+pressure ablation order 0 TTFT 6817.98 worst s3 36 163.1 old interval 163.1
+pressure optimized order 1 TTFT 7034.43 worst s0 18 173.43 old interval 127.76
+pressure optimized order 1 TTFT 6668.29 worst s0 21 145.98 old interval 127.62
+pressure optimized order 1 TTFT 6671.06 worst s0 42 156.47 old interval 124.57

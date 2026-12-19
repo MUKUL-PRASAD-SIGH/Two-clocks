@@ -1,0 +1,72 @@
+burst baseline guards True median of replay maxima outside steady 390.11
+burst ablation guards True median of replay maxima outside steady 193.05
+burst optimized guards True median of replay maxima outside steady 209.07
+burst v5 guards True median of replay maxima outside steady 410.13
+pressure baseline guards True median of replay maxima outside steady 398.49
+pressure ablation guards True median of replay maxima outside steady 479.98
+pressure optimized guards True median of replay maxima outside steady 432.76
+pressure v5 guards True median of replay maxima outside steady 528.59
+7296 token positions agree with the archived local V1 reference
+Median host-ready decode 128 eager 35.504 ms
+Median host-ready decode 128 piecewise 19.826 ms
+Median host-ready decode 512 eager 42.409 ms
+Median host-ready decode 512 piecewise 21.793 ms
+Median host-ready decode 768 eager 35.941 ms
+Median host-ready decode 768 piecewise 23.105 ms
+Prefix 128 median fork and recompute ms 2.23 41.0 
+Prefix 256 median fork and recompute ms 2.34 71.79 
+Prefix 384 median fork and recompute ms 2.37 106.11 
+Prefix 512 median fork and recompute ms 2.43 138.45 
+Prefix 640 median fork and recompute ms 2.44 171.79 
+
+BURST   ms unless marked otherwise. Lower is better.
+Metric                       FIFO    V5 now    V6 now        V7  V6 saved     vs V6
+makespan_ms              11961.42   6858.39   6487.98   6732.98   6621.20    +3.78%
+ttft_p95_ms               8412.43   3545.34   3348.64   3492.96   3429.00    +4.31%
+peak_allocated_mib        3043.64   3043.87   3042.23   3042.23   3042.23    +0.00%
+burst_max_gap_ms           390.11    410.13    193.05    209.07    197.70    +8.30%
+All local token lists match. V7 meets practice guards True
+makespan_ms margin to 125% guard in ms 8218.79
+Primary metric as % of FIFO 41.52 (public cap at 50% or below)
+Internal goal ttft_p95_ms under 3000 ms missed
+Internal goal burst_max_gap_ms under 250 ms met
+V7 prefix_hits [2, 2, 2]
+V7 reused_tokens [512, 512, 512]
+V7 resident_positions [2552, 2554, 2552]
+V7 retained_peak [512, 512, 512]
+V7 oldest_turns [4, 14, 4]
+V7 bonus_turns [0, 0, 0]
+V7 postponed_prefill [0, 0, 0]
+V7 factory_ms [107.03, 93.61, 164.18]
+
+PRESSURE   ms unless marked otherwise. Lower is better.
+Metric                       FIFO    V5 now    V6 now        V7  V6 saved     vs V6
+makespan_ms              14180.13   8651.07   8501.60   8324.09   8551.71    -2.09%
+ttft_p95_ms              12524.07   6890.82   6817.98   6671.06   6881.71    -2.15%
+worst_gap_p95_ms           398.01    166.99    167.74    156.47    163.78    -6.72%
+peak_allocated_mib        3057.87   3093.71   3083.37   3083.37   3083.37    +0.00%
+delayed_max_ms             398.49    528.59    479.98    432.76    449.38    -9.84%
+All local token lists match. V7 meets practice guards True
+makespan_ms margin to 125% guard in ms 9401.07
+ttft_p95_ms margin to 125% guard in ms 8984.02
+Primary metric as % of FIFO 39.31 (public cap at 50% or below)
+Internal goal ttft_p95_ms under 6000 ms missed
+Internal goal worst_gap_p95_ms under 130 ms missed
+Internal goal delayed_max_ms under 400 ms missed
+V5 steady gaps [152.8, 166.99, 169.03]
+V6 steady gaps [174.13, 167.74, 163.1]
+V7 steady gaps [173.43, 145.98, 156.47]
+V7 prefix_hits [4, 4, 4]
+V7 reused_tokens [512, 512, 512]
+V7 resident_positions [3879, 3879, 3879]
+V7 retained_peak [0, 0, 0]
+V7 oldest_turns [0, 0, 0]
+V7 bonus_turns [6, 6, 6]
+V7 postponed_prefill [1, 1, 1]
+V7 factory_ms [94.78, 94.03, 116.38]
+
+Review against V6
+REVIEW burst makespan_ms increased vs same-session V6, archived V6
+REVIEW burst ttft_p95_ms increased vs same-session V6, archived V6
+REVIEW burst burst_max_gap_ms increased vs same-session V6, archived V6
+Keep V6 available. Review regressions before switching.

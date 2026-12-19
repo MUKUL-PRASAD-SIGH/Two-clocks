@@ -1,0 +1,755 @@
+# **20-Day Execution Blueprint: Drafts on Two Clocks**
+
+
+
+Selected track: Algorithmic Inference & LLM Theory
+
+Target: 100 points
+
+
+
+We're going to approach this as a serious LLM systems engineering project, not just a hackathon submission.
+
+Your goal is to develop an inference engine that runs **Qwen2.5-1.5B on a single NVIDIA T4 GPU**, produces exactly the same greedy tokens as the reference model, and improves latency under two different workloads.
+
+I've now gone through the actual participant kit, including `problem-statement.md`, `evaluation.md`, `submission.py`, the public workloads and the T4 setup script.
+
+There are some important details that should shape our strategy.
+
+## **1. Understand the challenge before coding**
+
+The challenge is called **Drafts on Two Clocks**.
+
+Imagine a GPU serving multiple users:
+
+- User A is already receiving generated tokens.
+- User B sends a new, very long prompt.
+- The GPU starts processing User B's prompt.
+- User A's generation pauses while the GPU processes the long prompt.
+
+This creates two competing objectives.
+
+**Clock 1 — TTFT**
+
+New requests
+
+# **Lower is better**
+
+Time to First Token: the time between a request's scheduled arrival and its first committed token.
+
+Measured in milliseconds.
+
+**Clock 2 — ITL / stream gap**
+
+Existing requests
+
+# **Lower is better**
+
+Inter-token latency: the time between consecutive generated tokens. The pressure benchmark specifically scores the worst gap experienced by each designated stream.
+
+Measured in milliseconds.
+
+Your job is to find a scheduling strategy that balances these clocks.
+
+### **The actual benchmark**
+
+| Workload              | What happens                                                   | What is measured                          |
+| --------------------- | -------------------------------------------------------------- | ----------------------------------------- |
+| A: Burst              | 12 requests arrive in waves, with prompts of different lengths | p95 TTFT                                  |
+| B: Streaming Pressure | 4 streams are decoding while 8 long requests arrive in waves   | p95 of the four streams' worst token gaps |
+
+The official hidden suite contains four traces per workload family. It can vary in prompt lengths, request counts and arrival patterns.
+
+Do not build something that works only on the two public examples.
+
+## **2. Understand the scoring system**
+
+# **100 points**
+
+**Exact greedy output**\
+**30**
+
+Every request must produce the exact oracle token sequence.
+
+**Burst TTFT**\
+**20**
+
+**Streaming Pressure**\
+**20**
+
+**Report and experiments**\
+**20**
+
+**Live evaluation**\
+**10**
+
+Important scoring conditions:
+
+- Exactness is evaluated across eight hidden traces.
+- Each official trace gets three optimized runs.
+- A latency score is only eligible if all outputs are exact in all three runs.
+- Burst makespan must be at most 125% of baseline.
+- Streaming Pressure requires both TTFT and makespan to remain within 125% of baseline.
+- The latency score reaches its maximum when your metric is half or less than the baseline.
+
+**Strategy:** Secure correctness first. Then improve both latency metrics without sacrificing overall makespan.
+
+# **3. The architecture we should build**
+
+I recommend an adaptive prefill/decode scheduler as our primary innovation.
+
+The important distinction: we are not training a new model. We are developing the system that decides how the existing model uses GPU time.
+
+## **TwoClock inference engine**
+
+**Incoming requests**
+
+Prompt IDs · Arrival time · Output budget
+
+**Request manager**
+
+Queue · Admission · Maximum 8 active requests
+
+**Decode scheduler**
+
+Generate one next token for each eligible decoding request.
+
+**Prefill scheduler**
+
+Process waiting prompts in adjustable chunks.
+
+**Per-request KV cache**
+
+Preserve attention keys, values and sequence positions
+
+**Qwen2.5-1.5B · FP16 · NVIDIA T4**
+
+Target model remains unchanged
+
+**Committed token stream**
+
+Greedy argmax · Exact token IDs · Commit timestamps
+
+### **Our primary innovation: Adaptive Chunked Prefill**
+
+A long prompt can consume a lot of GPU execution time.
+
+Instead of processing all waiting prompts in one large operation, we divide prefill into chunks.
+
+For example:
+
+| Workload state            | Initial chunk-size experiment |
+| ------------------------- | ----------------------------- |
+| No active decode requests | 128 tokens                    |
+| 1–2 active streams        | 64 tokens                     |
+| 3–4 active streams        | 32 tokens                     |
+| Heavy streaming pressure  | 16 tokens                     |
+
+These are experimental starting points, not established optimal values.
+
+We will test whether smaller chunks improve stream continuity enough to justify their additional scheduling and kernel overhead.
+
+We will also measure whether batching multiple decode requests into one forward pass improves performance without changing token outputs.
+
+# **4. Complete 20-day development roadmap**
+
+The plan below assumes approximately 4–6 focused hours per day. We should have a working baseline by Day 6–7, not spend the entire first week studying theory.
+
+## **Phase 1 — Foundation and environment**
+
+
+
+Days 1–3
+
+**Understand the model and runtime**
+
+
+
+| Day | Work                                                      | Expected outcome         |
+| --- | --------------------------------------------------------- | ------------------------ |
+| 1   | Extract kit, setup Colab T4, install pinned dependencies  | Verified GPU environment |
+| 2   | Study Qwen architecture, forward pass, prefill and decode | Understand inference     |
+| 3   | Implement a single-request greedy generation test         | Correct token generation |
+
+### **Day 1: Environment setup**
+
+Your required environment is:
+
+**Hardware**
+
+Mandatory
+
+- Google Colab hosted NVIDIA T4
+- Single GPU, compute capability 7.5
+- FP16 inference
+
+  **Pinned software**\
+  \| Component | Version |\
+  \|---|---|\
+  \| Python | Colab-compatible |\
+  \| PyTorch | 2.12.0+cu126 |\
+  \| Transformers | 5.15.1 |\
+  \| CUDA | 12.6 |
+
+  **Target model**
+
+`Qwen/Qwen2.5-1.5B`
+
+Revision: 8faed761d45a263340a0528343f099c05c9a4323
+
+Start with these commands in Colab:
+
+```
+!nvidia-smi
+!python benchmark/setup_t4.py
+!python benchmark/prepare_inputs.py --out public-inputs.json
+```
+
+The setup script is supplied by the organizers. Run it from the extracted participant kit.
+
+Do not change the pinned versions just because a newer version is available.
+
+### **Day 2: Learn the inference fundamentals**
+
+Understand these five concepts:
+
+1. Transformer forward pass.
+2. Prefill.
+3. Autoregressive decoding.
+4. KV caching.
+5. Greedy decoding.
+
+The basic generation equation:
+
+\\[ x\_{t+1}=\arg\max_i P(i\mid x_1,\ldots,x_t) \\]
+
+The engine must select the token with the highest logit. If two logits tie, the lowest token ID wins.
+
+Understand the difference:
+
+**Prefill**
+
+Input: entire prompt, or a chunk of it.
+
+Produces the first token and KV state.
+
+**Decode**
+
+Input: previous generated token and cached attention state.
+
+Produces the next token.
+
+### **Day 3: Single-request inference**
+
+Before building a scheduler, get one request working.
+
+Tasks:
+
+- Load the exact target model.
+- Use evaluation mode.
+- Keep weights fixed.
+- Feed a tokenized prompt.
+- Generate tokens using greedy argmax.
+- Compare the output against a reference generation.
+
+**Milestone:** One request generates the correct token sequence.
+
+## **Phase 2 — Build the baseline engine**
+
+
+
+Days 4–7
+
+**Core implementation**
+
+
+
+This is the most important engineering phase.
+
+### **Day 4: Request state management**
+
+Create a state object for every request.
+
+```
+class RequestState:    def __init__(self, request):        self.request_id = request["request_id"]        self.prompt_ids = request["prompt_ids"]        self.output_tokens = request["output_tokens"]        self.prefill_position = 0        self.past_key_values = None        self.generated_tokens = []        self.status = "prefill"
+```
+
+You'll also need to track:
+
+- Next token position.
+- Last input token.
+- Arrival time.
+- Prefill completion.
+- Output budget.
+- KV-cache ownership.
+- Completion status.
+
+The KV cache must belong to the correct request. Never accidentally mix attention state between users.
+
+### **Day 5: Prefill implementation**
+
+Implement chunked prompt processing.
+
+Suppose a prompt contains 512 tokens and the chunk size is 128.
+
+### **512-token prompt**
+
+**Chunk 1**
+
+Tokens 1–128
+
+KV update
+
+**Chunk 2**
+
+Tokens 129–256
+
+KV update
+
+**Chunk 3**
+
+Tokens 257–384
+
+KV update
+
+**Chunk 4**
+
+Tokens 385–512
+
+Final
+
+The final chunk's logits produce the first output token.
+
+Important implementation detail: correctly pass `past_key_values`, attention masks and cache positions when continuing prefill. Validate this against full-prompt inference.
+
+### **Day 6: Decode implementation**
+
+Implement one-token generation.
+
+For every decoding request:
+
+1. Feed the last committed token.
+2. Reuse its KV cache.
+3. Calculate logits.
+4. Select the greedy token.
+5. Commit the token.
+6. Update request state.
+
+Make sure your output budget is respected.
+
+**The EOS token does not end the benchmark request.** It is treated like an ordinary token, and you must emit the full specified output length.
+
+### **Day 7: Build the baseline scheduler**
+
+The organizer defines the reference baseline:
+
+- FIFO admission.
+- Maximum eight active requests.
+- Decode one token for each already-decoding request, in admission order.
+- Process one 128-token prefill chunk for the oldest request still in prefill.
+- One request per forward pass.
+- Use the final prefill chunk's logits to produce the first token.
+
+Reproduce this exact baseline before attempting optimization.
+
+**Milestone:** Your baseline runs both public workloads and produces oracle-equivalent outputs.
+
+## **Phase 3 — Build the actual optimization**
+
+
+
+Days 8–12
+
+**Main technical contribution**
+
+
+
+### **Day 8: Implement adaptive chunk scheduling**
+
+Start with a fixed 128-token chunk and create an adaptive version.
+
+Test:
+
+```
+def choose_chunk(active_decoders, waiting_prompt_tokens):    if active_decoders == 0:        return 128    elif active_decoders <= 2:        return 64    elif active_decoders <= 4:        return 32    else:        return 16
+```
+
+This is only an initial policy. We will tune it with actual measurements.
+
+### **Day 9: Implement decode batching**
+
+Currently, the baseline processes requests separately.
+
+Investigate processing multiple decoding requests in one batched forward pass.
+
+Potential advantages:
+
+- Better GPU utilization.
+- Less Python overhead.
+- More efficient execution when several streams are active.
+
+Potential problems:
+
+- Different sequence lengths.
+- Cache-position management.
+- Attention masks.
+- Per-request cache handling.
+
+Do not assume batching is faster. Benchmark it.
+
+### **Day 10: Scheduling policy**
+
+Introduce a decision-making mechanism.
+
+Our scheduler should consider:
+
+- Number of active decoding requests.
+- Number of requests waiting for prefill.
+- Remaining prompt tokens.
+- Time since last token commit.
+- Available GPU memory.
+
+A useful direction is a bounded streaming-priority policy: decode existing streams regularly, but do not starve newly arrived requests.
+
+### **Day 11: KV-cache optimization**
+
+Study:
+
+- Dynamic cache allocation.
+- Cache memory usage.
+- Cache growth.
+- Shared-prefix opportunities.
+- Cache reuse within the same replay.
+
+Implement only a safe optimization that you can verify against the oracle.
+
+Do not introduce complicated prefix reuse until the basic cache implementation is stable.
+
+### **Day 12: Ablation implementation**
+
+Your participant kit requires two variants:
+
+```
+make_engine(context, "optimized")make_engine(context, "ablation")
+```
+
+Use the optimized variant for your new scheduling mechanism.
+
+The ablation should disable or replace exactly one identified mechanism.
+
+For example:
+
+| Variant   | Scheduler               |
+| --------- | ----------------------- |
+| Baseline  | Fixed 128-token prefill |
+| Optimized | Adaptive prefill        |
+| Ablation  | Fixed 32-token prefill  |
+
+This lets you investigate whether adaptivity actually helps compared with a fixed alternative.
+
+**Milestone:** You have three independently measurable variants.
+
+## **Phase 4 — Testing and performance engineering**
+
+
+
+Days 13–15
+
+**Make it robust**
+
+
+
+### **Day 13: Correctness testing**
+
+Test these cases:
+
+| Test                  | What can go wrong                 |
+| --------------------- | --------------------------------- |
+| 1-token prompt        | Position and cache initialization |
+| 768-token prompt      | Long prefill                      |
+| 1-token output        | First-token commit                |
+| 64-token output       | Long decoding                     |
+| EOS token             | Incorrect early termination       |
+| Simultaneous arrivals | Admission and ordering            |
+| More than 8 arrivals  | Queue handling                    |
+| Repeated prompts      | Cache ownership                   |
+| Non-aligned chunks    | Incorrect final prefill           |
+
+Your engine must handle all valid inputs in the official envelope.
+
+### **Day 14: Performance profiling**
+
+Collect:
+
+- TTFT per request.
+- Inter-token gaps.
+- Prefill time.
+- Decode time.
+- Number of forward passes.
+- Average chunk size.
+- Number of active decoders.
+- GPU memory usage.
+
+Use PyTorch profiling where useful.
+
+Do not profile every run with expensive instrumentation. Use separate profiling runs to understand bottlenecks, then collect clean benchmark timings.
+
+### **Day 15: Optimization freeze**
+
+At the end of this day:
+
+- Freeze the core scheduling design.
+- Verify both variants.
+- Run both workloads.
+- Remove debugging overhead.
+- Confirm no memory leaks.
+- Confirm no request starvation.
+- Confirm the 90-second replay deadline is respected.
+
+Avoid starting a completely new optimization after this point unless you have a verified improvement.
+
+## **Phase 5 — Experiments, report and final submission**
+
+
+
+Days 16–20
+
+**Convert engineering into points**
+
+
+
+### **Day 16: Official-style benchmark experiments**
+
+For each workload, run:
+
+1. Baseline.
+2. Optimized.
+3. Ablation.
+
+Each variant needs three measured trials.
+
+That means:
+
+\\[ 2\text{ workloads}\times3\text{ variants}\times3\text{ trials}=18\text{ runs} \\]
+
+Before each timed replay:
+
+- Warm up using the two prescribed synthetic requests.
+- Reset engine state.
+- Reset peak GPU memory statistics.
+- Start the host monotonic clock.
+- Timestamp every committed token.
+
+Record the median metrics across three trials.
+
+### **Day 17: Analyze the results**
+
+Build a comparison table:
+
+| Metric                 | Baseline | Optimized | Ablation |
+| ---------------------- | -------- | --------- | -------- |
+| Exact-request fraction |          |           |          |
+| Burst p95 TTFT         |          |           |          |
+| Burst makespan         |          |           |          |
+| Pressure p95 TTFT      |          |           |          |
+| Pressure p95 worst gap |          |           |          |
+| Pressure makespan      |          |           |          |
+| Peak GPU memory        |          |           |          |
+
+Don't fill in estimated improvements. Use actual T4 measurements.
+
+### **Day 18: Write the project report**
+
+The organizer requires a **3–5 page PDF**, written by your team.
+
+Follow this exact outline:
+
+| Page | Content                                     |
+| ---- | ------------------------------------------- |
+| 1    | Problem, hypothesis and motivation          |
+| 2    | Architecture, scheduler and KV-cache design |
+| 3    | Experimental methodology and results        |
+| 4    | Ablation, analysis and limitations          |
+| 5    | Contributions and references, if needed     |
+
+Your report must explain:
+
+- What mechanism you implemented.
+- Why you implemented it.
+- What happened in Burst and Pressure.
+- Which counters or traces explain the performance changes.
+- One real regression or limitation.
+
+### **Day 19: GitHub and reproducibility**
+
+Recommended repository:
+
+```
+TwoClock/
+│
+├── README.md
+├── submission.py
+├── requirements.txt
+│
+├── engine/
+│   ├── scheduler.py
+│   ├── request_state.py
+│   ├── inference.py
+│   └── kv_cache.py
+│
+├── benchmark/
+│   ├── baseline.py
+│   ├── run_practice.py
+│   └── metrics.py
+│
+├── tests/
+│   ├── test_correctness.py
+│   ├── test_scheduler.py
+│   └── test_canary.py
+│
+├── results/
+│   └── practice.json
+│
+└── report.pdf
+```
+
+Your README must include one command that reproduces `results/practice.json`.
+
+The JSON must record the environment, three trials per variant, generated token IDs, scheduled arrival times, actual commit times and peak allocated memory.
+
+### **Day 20: Final evaluation preparation**
+
+Prepare a five-minute walkthrough.
+
+You must be able to explain:
+
+1. How a request enters your engine.
+2. How prefill differs from decoding.
+3. How the KV cache is maintained.
+4. Why your scheduler chooses a particular chunk size.
+5. How you verified exact greedy outputs.
+6. Which benchmark metric improved and why.
+
+The judges can ask you to execute a fresh mini-trace and explain a scheduler decision.
+
+# **5. Resources you should study**
+
+Don't spend days watching random tutorials. Use these references in parallel with implementation.
+
+[MTEB Leaderboard - a Hugging Face Space by mteb](https://images.openai.com/static-rsc-4/7gWk-ifaxMvDUAvXO0hC6zoU7a2YPJ7qh1IdZxg72H1qn06UmNIuLBVq1wSorq_I7VouyOXMNZAlvXzhrUyP0umH2qV9t3xesqTCnl5r6bTbhgMTQmZne3kEoYW5NAqd5_X2Sh1hs3W9B-13fZeHyCsI-HjErQ4ieEsx5ltz-pk?purpose=inline)
+
+**1. Hugging Face Transformers**
+
+Learn model loading, generation, Qwen2 and cache handling.
+
+[KV Cache documentation](https://huggingface.co/docs/transformers/en/kv_cache?utm_source=chatgpt.com)
+
+[Pytorch Logo Png | Pytorch Logo Vector  - freepng](https://images.openai.com/static-rsc-4/7FZzaDAoZJ_Qon2dGPriaPNGwgU0LrvM8-z2lhsXHTvVkHVWOL2g-TgAtahf4f9ffuJm0jS0e9kfrP_v9Oh-m0e0FfM7GStEXj4z48TADwF5I-oEd8zH1KXl2H4nQ3MtGeqbvmRDYGbaAPoKzkOGl8seNCsv0bh0Rh5ex4kmHp8?purpose=inline)
+
+**2. PyTorch**
+
+Understand tensors, attention, CUDA execution and profiling.
+
+[PyTorch tutorials](https://pytorch.org/tutorials/?utm_source=chatgpt.com)
+
+[Previous vLLM Releases | vLLM](https://images.openai.com/static-rsc-4/xmFmkkKszeK77KAhYqBPToXpCyk9yCcCuak4taEf14uiPXIUzoURlFHFmYJyJ3RzBzAMAK03WM4PWnfitMMaShMhqKO8PBg5Okd-NMLeS6DM5KcuKWtdLMT_bnyi9fnDy5LsIgMaPVNsMCOnA8DHGpCQtqoVbXhbvFoox1GpKrU?purpose=inline)
+
+**3. vLLM**
+
+Study continuous batching, PagedAttention and production inference architecture.
+
+[vLLM documentation](https://docs.vllm.ai/?utm_source=chatgpt.com)
+
+[AI Solutions                     – MITXPC](https://images.openai.com/static-rsc-4/IcjlyvzWgAMNdOhOytdBRKNyKA_r0bVPnlU6Yr8hdE7wUdUBWPQGKvQ57geoFkRmrcVb54pePtKBIu083eWCIGTSGM3LkJ0puGIkwJK3JEB7TpFcfoKrPB523wHrRWoMxY5ZoJIu9PrVnyQnAQizij4AZJwhuMYlecVz2oJ1sZg?purpose=inline)
+
+**4. NVIDIA CUDA**
+
+Understand GPU execution, memory and kernel performance.
+
+[CUDA documentation](https://docs.nvidia.com/cuda/?utm_source=chatgpt.com)
+
+[Supported Models – LLMs & Multimodal Models | SGLang](https://images.openai.com/static-rsc-4/4pZRqZbbdFtkR45W7JFL4yiDwh9e3jWIoqSGP0h9U_C0gM_iZMbslYQDPbvzdF3rcZY0zfN1oHAn1GqeiaKuUxooR9oMWZ9xjs5Ms7xmfqWoLvrryWv1rZhp_4apQDOcF00ZHPJOctUwOE8l0LUGL-e4Py-nR4I2KIOoPC7UkQ4?purpose=inline)
+
+**5. SGLang**
+
+Study efficient serving, scheduling and RadixAttention.
+
+[SGLang documentation](https://docs.sglang.ai/?utm_source=chatgpt.com)
+
+Also read these papers, in this order:
+
+1. [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180?utm_source=chatgpt.com).
+2. [SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills](https://arxiv.org/abs/2309.12288?utm_source=chatgpt.com).
+3. [FlashAttention-2](https://arxiv.org/abs/2308.16369?utm_source=chatgpt.com).
+
+The SARATHI paper is particularly relevant to our chunked-prefill direction.
+
+# **6. What I would prioritize**
+
+I would not attempt every optimization. Here is the priority order:
+
+| Priority | Component                 | Importance          |
+| -------- | ------------------------- | ------------------- |
+| P0       | Exact greedy correctness  | Critical            |
+| P0       | KV-cache correctness      | Critical            |
+| P0       | Baseline implementation   | Critical            |
+| P1       | Adaptive chunked prefill  | Main innovation     |
+| P1       | Decode batching           | Strong candidate    |
+| P1       | Benchmark instrumentation | Critical for report |
+| P2       | Prefix caching            | Optional            |
+| P2       | Speculative decoding      | Stretch goal        |
+| P3       | Custom CUDA kernels       | Avoid initially     |
+
+One correction to our earlier discussion: the participant kit allows existing model code, libraries and kernels. You don't have to implement a transformer or CUDA kernels from scratch. The important thing is to identify your own inference-path mechanism and demonstrate it working.
+
+# **7. Our working milestones**
+
+## **TwoClock project tracker**
+
+0/8 milestones completed
+
+# **0%**
+
+**Environment verified on T4**
+
+Day 1–3
+
+**Single-request inference correct**
+
+Day 3
+
+**Reference baseline implemented**
+
+Day 4–7
+
+**Adaptive scheduler implemented**
+
+Day 8–10
+
+**Decode batching and cache verified**
+
+Day 11–12
+
+**Correctness suite passed**
+
+Day 13–15
+
+**18 benchmark runs completed**
+
+Day 16–17
+
+**Report and GitHub finalized**
+
+Day 18–20
+
+# **8. Let's actually start building**
+
+My recommendation is to use **Python + PyTorch + Hugging Face Transformers**, with Colab T4 as our official execution environment.
+
+I want to build this with you step by step, rather than dump hundreds of lines of code and leave you debugging them.
+
+Our first objective is a working baseline, because every optimization will be compared against it.
+
+**One question before we start:** Have you already extracted the `Algorithmic Inference & LLM Theory Track` ZIP on your computer, or should we start from extracting the participant kit?
+
+Once we establish that, we'll start Day 1 and work directly with the actual starter files.

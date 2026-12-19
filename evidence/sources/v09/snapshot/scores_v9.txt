@@ -1,0 +1,4 @@
+Exploratory single-trial proxy, FIFO 34 ms per decode, 39 per prefill, +/-20%. Synthetic correctness assumed. No official scores.
+randomBurst 1000 mean V8 / V9 / unrestricted [16.806, 16.803, 16.304] guard failures [0, 0, 0] V9 wins and losses 0 1
+randomPressure 1000 mean V8 / V9 / unrestricted [12.623, 12.623, 13.473] guard failures [0, 0, 1] V9 wins and losses 0 0
+separated 500 mean V8 / V9 / unrestricted [17.488, 18.672, 19.637] guard failures [0, 0, 0] V9 wins and losses 330 0

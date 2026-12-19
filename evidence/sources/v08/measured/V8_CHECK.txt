@@ -1,0 +1,20 @@
+{'gpu': 'Tesla T4', 'torch': '2.12.0+cu126', 'transformers': '5.15.1', 'target_revision': '8faed761d45a263340a0528343f099c05c9a4323'}
+burst first 3316.7035 3334.129 reduction % 0.523
+burst makespan 6091.5177 6487.9804 reduction % 6.111
+burst other 183.5795 189.3357 reduction % 3.04
+burst memory 3027.9478 3042.2329 reduction % 0.47
+duplicates 1 prompt length total 512 projected 24
+duplicates 1 prompt length total 512 projected 24
+duplicates 1 prompt length total 512 projected 24
+pressure first 6579.5039 6671.0639 reduction % 1.372
+pressure makespan 8264.0434 8324.0945 reduction % 0.721
+pressure other 422.1208 432.7647 reduction % 2.46
+pressure memory 3083.373 3083.373 reduction % 0.0
+pressure steady 143.6759 147.9385 reduction % 2.881
+duplicates 0 prompt length total 0 projected 0
+(159.3305840000312, 's0', 17)
+duplicates 0 prompt length total 0 projected 0
+(142.80435700004546, 's0', 11)
+duplicates 0 prompt length total 0 projected 0
+(143.675863999988, 's0', 13)
+wins 8 ties 1

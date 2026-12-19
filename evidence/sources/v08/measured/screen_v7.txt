@@ -1,0 +1,22 @@
+burst 500 V6/V7 medians, lower/equal/higher, >5% higher
+TTFT 3369.53 3369.53 0 500 0 0
+other 195.23 195.23 0 500 0 0
+makespan 6565.2 6565.2 0 500 0 0
+logical_peak 2552.0 2552.0 0 500 0 0
+pressure 500 V6/V7 medians, lower/equal/higher, >5% higher
+TTFT 6613.46 6610.81 248 0 252 0
+steady 168.57 162.48 343 121 36 3
+other 443.46 439.78 210 149 141 3
+makespan 8093.1 8092.84 248 0 252 0
+logical_peak 3879.0 3879.0 0 500 0 0
+variable Burst 1000 V6/V7 medians, lower/equal/higher, >5% higher
+TTFT 2221.29 2221.29 60 843 97 3
+other 268.86 268.86 47 909 44 10
+makespan 9317.92 9317.92 80 835 85 0
+logical_peak 3079.0 3078.5 49 937 14 0
+variable Pressure 1000 V6/V7 medians, lower/equal/higher, >5% higher
+TTFT 4224.04 4209.93 63 817 120 2
+steady 193.95 193.67 27 965 8 2
+other 350.78 350.78 52 891 57 16
+makespan 11314.96 11318.97 105 794 101 0
+logical_peak 3530.0 3528.5 55 927 18 2

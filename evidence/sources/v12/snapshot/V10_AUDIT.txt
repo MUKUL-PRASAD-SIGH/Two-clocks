@@ -1,0 +1,162 @@
+burst baseline guards True median of replay maxima outside steady 398.89
+burst ablation guards True median of replay maxima outside steady 196.75
+burst optimized guards True median of replay maxima outside steady 193.35
+burst safe guards True median of replay maxima outside steady 197.57
+burst v9 guards True median of replay maxima outside steady 200.01
+pressure baseline guards True median of replay maxima outside steady 359.57
+pressure ablation guards True median of replay maxima outside steady 437.9
+pressure optimized guards True median of replay maxima outside steady 457.8
+pressure safe guards True median of replay maxima outside steady 450.17
+pressure v9 guards True median of replay maxima outside steady 257.01
+9120 token positions agree with the archived local V1 reference
+Median host-ready decode 128 eager 41.425 ms
+Median host-ready decode 128 piecewise 20.595 ms
+Median host-ready decode 512 eager 34.288 ms
+Median host-ready decode 512 piecewise 22.462 ms
+Median host-ready decode 768 eager 33.914 ms
+Median host-ready decode 768 piecewise 24.167 ms
+Prefix 128 median fork and recompute ms 2.12 39.09 
+Prefix 256 median fork and recompute ms 2.1 71.47 
+Prefix 384 median fork and recompute ms 2.18 103.64 
+Prefix 512 median fork and recompute ms 2.26 137.84 
+Prefix 640 median fork and recompute ms 2.96 209.03 
+Prior tokens 0 median paired savings per silent chunk in ms 2.238
+Prior tokens 128 median paired savings per silent chunk in ms 2.997
+Prior tokens 512 median paired savings per silent chunk in ms 2.302
+BURST ms or MiB. Unrounded values decide.
+Metric                  FIFO     V8 live   V9 live   V10A     KV only   Ceiling   Gate
+makespan_ms          11381.700  6228.155  6258.887  6038.861  6599.873  6091.518 PASS
+ttft_p95_ms           7860.623  3392.105  3455.067  3209.207  3379.661  3316.703 PASS
+peak_allocated_mib    3043.636  3027.948  3028.112  3028.112  3042.424  3027.948 MISS
+burst_max_gap_ms       398.885   196.745   200.012   193.349   197.569   183.580 MISS
+V10A primary trials [3161.041, 3209.207, 3253.026]
+redirects [0, 0, 0]
+swaps [0, 0, 0]
+catchups [0, 0, 0]
+releases [0, 0, 0]
+projected [24, 24, 24]
+b2 commits between first two b3 tokens [2, 2, 2]
+PRESSURE ms or MiB. Unrounded values decide.
+Metric                  FIFO     V8 live   V9 live   V10A     KV only   Ceiling   Gate
+makespan_ms          13423.033  8544.352  8503.891  8587.982  8686.715  8264.043 MISS
+ttft_p95_ms          11890.190  6849.726  6737.306  6879.592  6950.825  6579.504 MISS
+worst_gap_p95_ms       363.113   149.244   134.046   156.017   159.853   134.046 MISS
+peak_allocated_mib    3057.870  3083.373  3083.264  3083.291  3083.291  3083.373 PASS
+delayed_max_ms         359.566   437.904   257.012   457.799   450.172   257.012 MISS
+V10A primary trials [156.017, 165.921, 148.142]
+redirects [0, 0, 0]
+swaps [0, 0, 0]
+catchups [0, 0, 0]
+releases [1, 1, 1]
+projected [0, 0, 0]
+Below 130 ms (optional) False
+burst baseline guards True median of replay maxima outside steady 424.48
+burst ablation guards True median of replay maxima outside steady 183.69
+burst optimized guards True median of replay maxima outside steady 165.34
+burst safe guards True median of replay maxima outside steady 181.72
+burst v9 guards True median of replay maxima outside steady 188.6
+pressure baseline guards True median of replay maxima outside steady 378.48
+pressure ablation guards True median of replay maxima outside steady 439.69
+pressure optimized guards True median of replay maxima outside steady 407.46
+pressure safe guards True median of replay maxima outside steady 435.96
+pressure v9 guards True median of replay maxima outside steady 239.07
+9120 token positions agree with the archived local V1 reference
+Median host-ready decode 128 eager 42.653 ms
+Median host-ready decode 128 piecewise 19.53 ms
+Median host-ready decode 512 eager 41.512 ms
+Median host-ready decode 512 piecewise 21.403 ms
+Median host-ready decode 768 eager 34.542 ms
+Median host-ready decode 768 piecewise 22.762 ms
+Prefix 128 median fork and recompute ms 2.07 38.91 
+Prefix 256 median fork and recompute ms 2.16 70.71 
+Prefix 384 median fork and recompute ms 2.13 103.24 
+Prefix 512 median fork and recompute ms 2.22 134.78 
+Prefix 640 median fork and recompute ms 2.21 168.02 
+Prior tokens 0 median paired savings per silent chunk in ms 2.641
+Prior tokens 128 median paired savings per silent chunk in ms 3.082
+Prior tokens 512 median paired savings per silent chunk in ms 3.547
+BURST ms or MiB. Unrounded values decide.
+Metric                  FIFO     V8 live   V9 live   V10B     KV only   Ceiling   Gate
+makespan_ms          11449.834  6045.737  6046.109  5991.829  6480.988  6045.737 PASS
+ttft_p95_ms           8061.260  3261.371  3289.523  3106.603  3369.454  3261.371 PASS
+peak_allocated_mib    3043.636  3027.948  3027.948  3028.030  3041.768  3027.948 MISS
+burst_max_gap_ms       424.477   183.693   188.599   165.342   181.720   183.580 PASS
+V10B primary trials [3106.603, 3073.311, 3136.011]
+redirects [23, 26, 23]
+swaps [0, 0, 0]
+catchups [0, 0, 0]
+releases [0, 0, 0]
+projected [24, 24, 24]
+b2 commits between first two b3 tokens [1, 1, 1]
+PRESSURE ms or MiB. Unrounded values decide.
+Metric                  FIFO     V8 live   V9 live   V10B     KV only   Ceiling   Gate
+makespan_ms          13513.409  8193.254  8084.955  8223.756  8214.917  8193.254 MISS
+ttft_p95_ms          12143.063  6575.142  6390.289  6556.019  6580.957  6575.142 PASS
+worst_gap_p95_ms       406.077   153.631   131.297   146.933   147.429   131.297 MISS
+peak_allocated_mib    3057.870  3083.373  3083.264  3083.373  3083.373  3083.373 PASS
+delayed_max_ms         378.479   439.689   239.067   407.457   435.962   239.067 MISS
+V10B primary trials [160.644, 146.933, 144.508]
+redirects [0, 0, 0]
+swaps [0, 0, 0]
+catchups [0, 0, 0]
+releases [0, 0, 0]
+projected [0, 0, 0]
+Below 130 ms (optional) False
+burst baseline guards True median of replay maxima outside steady 472.36
+burst ablation guards True median of replay maxima outside steady 192.73
+burst optimized guards True median of replay maxima outside steady 168.69
+burst safe guards True median of replay maxima outside steady 184.49
+burst v9 guards True median of replay maxima outside steady 194.0
+pressure baseline guards True median of replay maxima outside steady 475.59
+pressure ablation guards True median of replay maxima outside steady 486.55
+pressure optimized guards True median of replay maxima outside steady 258.91
+pressure safe guards True median of replay maxima outside steady 268.22
+pressure v9 guards True median of replay maxima outside steady 267.56
+9120 token positions agree with the archived local V1 reference
+Median host-ready decode 128 eager 39.433 ms
+Median host-ready decode 128 piecewise 19.76 ms
+Median host-ready decode 512 eager 39.518 ms
+Median host-ready decode 512 piecewise 21.741 ms
+Median host-ready decode 768 eager 49.371 ms
+Median host-ready decode 768 piecewise 23.294 ms
+Prefix 128 median fork and recompute ms 2.51 46.78 
+Prefix 256 median fork and recompute ms 2.64 83.38 
+Prefix 384 median fork and recompute ms 2.59 117.52 
+Prefix 512 median fork and recompute ms 2.61 152.87 
+Prefix 640 median fork and recompute ms 2.54 187.56 
+Prior tokens 0 median paired savings per silent chunk in ms 3.158
+Prior tokens 128 median paired savings per silent chunk in ms 1.89
+Prior tokens 512 median paired savings per silent chunk in ms 2.098
+BURST ms or MiB. Unrounded values decide.
+Metric                  FIFO     V8 live   V9 live   V10C     KV only   Ceiling   Gate
+makespan_ms          12929.911  6275.487  6264.176  6172.633  6767.438  6091.518 MISS
+ttft_p95_ms           9211.320  3445.660  3478.869  3314.873  3517.174  3316.703 PASS
+peak_allocated_mib    3043.636  3027.948  3027.948  3027.538  3041.768  3027.948 PASS
+burst_max_gap_ms       472.359   192.727   194.001   168.693   184.487   183.580 PASS
+V10C primary trials [3283.096, 3314.873, 3352.223]
+redirects [17, 17, 17]
+swaps [0, 0, 0]
+catchups [0, 0, 0]
+releases [0, 0, 0]
+projected [24, 24, 24]
+b2 commits between first two b3 tokens [2, 2, 2]
+PRESSURE ms or MiB. Unrounded values decide.
+Metric                  FIFO     V8 live   V9 live   V10C     KV only   Ceiling   Gate
+makespan_ms          15450.365  8617.374  8570.137  8594.972  8649.954  8264.043 MISS
+ttft_p95_ms          13886.081  6950.521  6832.143  6808.223  6849.943  6579.504 MISS
+worst_gap_p95_ms       463.861   177.150   131.861   149.518   152.057   131.861 MISS
+peak_allocated_mib    3057.870  3083.373  3083.264  3083.264  3083.264  3083.373 PASS
+delayed_max_ms         475.594   486.549   267.562   258.908   268.217   263.590 PASS
+V10C primary trials [130.064, 149.518, 151.347]
+redirects [0, 0, 0]
+swaps [23, 23, 23]
+catchups [14, 14, 14]
+releases [4, 4, 4]
+projected [0, 0, 0]
+Below 130 ms (optional) False
+
+Candidate     Burst/FIFO    Steady/FIFO    Misses    Other checks
+V10A         40.83%         42.97% ['burst/peak_allocated_mib', 'burst/burst_max_gap_ms', 'pressure/makespan_ms', 'pressure/ttft_p95_ms', 'pressure/worst_gap_p95_ms', 'pressure/delayed_max_ms'] []
+V10B         38.54%         36.18% ['burst/peak_allocated_mib', 'pressure/makespan_ms', 'pressure/worst_gap_p95_ms', 'pressure/delayed_max_ms'] []
+V10C         35.99%         32.23% ['burst/makespan_ms', 'pressure/makespan_ms', 'pressure/ttft_p95_ms', 'pressure/worst_gap_p95_ms'] []
+V8 leads. No V10 candidate cleared every check.

@@ -1,0 +1,160 @@
+burst baseline guards True median of replay maxima outside steady 434.61
+burst optimized guards True median of replay maxima outside steady 183.37
+burst ablation guards True median of replay maxima outside steady 166.95
+burst v8 guards True median of replay maxima outside steady 203.6
+burst v9 guards True median of replay maxima outside steady 200.33
+burst v10c guards True median of replay maxima outside steady 167.36
+burst unpaired guards True median of replay maxima outside steady 190.59
+pressure baseline guards True median of replay maxima outside steady 403.67
+pressure optimized guards True median of replay maxima outside steady 237.92
+pressure ablation guards True median of replay maxima outside steady 280.95
+pressure v8 guards True median of replay maxima outside steady 421.66
+pressure v9 guards True median of replay maxima outside steady 271.16
+pressure v10c guards True median of replay maxima outside steady 257.23
+pressure unpaired guards True median of replay maxima outside steady 243.43
+12768 token positions agree with the archived local V1 reference
+199 additional output positions agree with isolated execution
+Separate profile optimized p1 2 to 3 gap 239.663 ms
+silent 1 calls. Host and stream ms (overlap) 34.732 34.927
+prefill 0 calls. Host and stream ms (overlap) 0 0
+decode 10 calls. Host and stream ms (overlap) 201.818 201.46
+fork 1 calls. Host and stream ms (overlap) 2.442 2.421
+Separate profile ablation p2 15 to 16 gap 301.1 ms
+silent 4 calls. Host and stream ms (overlap) 209.428 209.259
+prefill 0 calls. Host and stream ms (overlap) 0 0
+decode 4 calls. Host and stream ms (overlap) 91.063 90.889
+fork 0 calls. Host and stream ms (overlap) 0 0
+Median host-ready decode 128 eager 38.852 ms
+Median host-ready decode 128 piecewise 19.504 ms
+Median host-ready decode 512 eager 49.84 ms
+Median host-ready decode 512 piecewise 21.485 ms
+Median host-ready decode 768 eager 36.788 ms
+Median host-ready decode 768 piecewise 22.855 ms
+Prefix 128 median fork and recompute ms 2.39 41.58 
+Prefix 256 median fork and recompute ms 2.34 76.36 
+Prefix 384 median fork and recompute ms 2.36 112.72 
+Prefix 512 median fork and recompute ms 2.47 141.41 
+Prefix 640 median fork and recompute ms 2.3 170.16 
+Prior tokens 0 median paired savings per silent chunk in ms 1.692
+Prior tokens 128 median paired savings per silent chunk in ms 1.767
+Prior tokens 512 median paired savings per silent chunk in ms 2.428
+BURST ms or MiB. Unrounded values decide.
+Metric                    FIFO        V8        V9      V10C  Ablation  Unpaired       V11     Limit Gate vs V8/V9   vs C
+makespan_ms          12063.110  6233.869  6383.396  6151.110  6094.952  6731.690  6181.851  6091.518 MISS +0.500%
+ttft_p95_ms           8501.038  3243.317  3488.195  3334.853  3037.703  3340.717  3112.671  3243.317 PASS -6.662%
+peak_allocated_mib    3043.636  3027.975  3027.948  3027.538  3020.775  3035.084  3020.775  3027.948 PASS -0.223%
+burst_max_gap_ms       434.612   203.597   200.334   167.361   166.951   190.594   183.367   183.580 PASS +9.563%
+Exact fraction 1.0 ratio to FIFO 36.62% public latency formula 20
+V11 primary trials [2982.909, 3261.91, 3112.671]
+redirects [4, 4, 4]
+swaps [0, 0, 0]
+catchups [0, 0, 0]
+releases [0, 0, 0]
+shared_commits [24, 24, 24]
+extra_service [0, 0, 0]
+finish_barriers [0, 0, 0]
+reserves [0, 0, 0]
+peak_active [8, 8, 8]
+b2 commits between first two b3 tokens [0, 0, 0]
+PRESSURE ms or MiB. Unrounded values decide.
+Metric                    FIFO        V8        V9      V10C  Ablation  Unpaired       V11     Limit Gate vs V8/V9   vs C
+makespan_ms          14739.434  8300.965  8475.996  8255.414  8478.353  8408.338  8309.226  8264.043 MISS +0.652%
+ttft_p95_ms          13223.546  6656.033  6756.191  6537.189  6743.714  6697.192  6566.367  6579.504 PASS +0.446%
+worst_gap_p95_ms       419.635   146.562   145.530   131.417   152.837   138.085   134.429   139.236 PASS +2.292%
+peak_allocated_mib    3057.870  3083.373  3083.264  3083.264  3083.264  3083.264  3083.264  3083.373 PASS +0.000%
+delayed_max_ms         403.670   421.662   271.156   257.233   280.952   243.432   237.919   263.590 PASS -7.509%
+Exact fraction 1.0 ratio to FIFO 32.03% public latency formula 20
+V11 primary trials [126.163, 134.429, 143.77]
+redirects [0, 0, 0]
+swaps [25, 25, 25]
+catchups [14, 14, 14]
+releases [4, 4, 4]
+shared_commits [0, 0, 0]
+extra_service [13, 17, 17]
+finish_barriers [13, 13, 13]
+reserves [6, 2, 2]
+peak_active [8, 8, 8]
+Below 130 ms (optional) False
+Original gate 7 of 9. Regressions versus paired V10-C ['burst/makespan_ms', 'burst/burst_max_gap_ms', 'pressure/makespan_ms', 'pressure/ttft_p95_ms', 'pressure/worst_gap_p95_ms']
+V8/V9 misses ['burst/makespan_ms', 'pressure/makespan_ms'] other checks []
+burst baseline guards True median of replay maxima outside steady 456.68
+burst optimized guards True median of replay maxima outside steady 167.45
+burst ablation guards True median of replay maxima outside steady 168.54
+burst v8 guards True median of replay maxima outside steady 190.48
+burst v9 guards True median of replay maxima outside steady 198.05
+burst v10c guards True median of replay maxima outside steady 167.87
+burst unpaired guards True median of replay maxima outside steady 190.45
+pressure baseline guards True median of replay maxima outside steady 386.95
+pressure optimized guards True median of replay maxima outside steady 246.28
+pressure ablation guards True median of replay maxima outside steady 285.26
+pressure v8 guards True median of replay maxima outside steady 435.11
+pressure v9 guards True median of replay maxima outside steady 285.17
+pressure v10c guards True median of replay maxima outside steady 259.65
+pressure unpaired guards True median of replay maxima outside steady 238.94
+12768 token positions agree with the archived local V1 reference
+199 additional output positions agree with isolated execution
+Separate profile optimized p3 8 to 9 gap 256.535 ms
+silent 3 calls. Host and stream ms (overlap) 164.939 164.874
+prefill 0 calls. Host and stream ms (overlap) 0 0
+decode 4 calls. Host and stream ms (overlap) 91.105 90.979
+fork 0 calls. Host and stream ms (overlap) 0 0
+Separate profile ablation p2 6 to 7 gap 257.18 ms
+silent 1 calls. Host and stream ms (overlap) 49.445 49.426
+prefill 0 calls. Host and stream ms (overlap) 0 0
+decode 10 calls. Host and stream ms (overlap) 202.564 202.255
+fork 1 calls. Host and stream ms (overlap) 4.482 4.427
+Median host-ready decode 128 eager 38.084 ms
+Median host-ready decode 128 piecewise 19.572 ms
+Median host-ready decode 512 eager 36.831 ms
+Median host-ready decode 512 piecewise 21.39 ms
+Median host-ready decode 768 eager 36.539 ms
+Median host-ready decode 768 piecewise 22.812 ms
+Prefix 128 median fork and recompute ms 2.18 41.57 
+Prefix 256 median fork and recompute ms 3.06 98.97 
+Prefix 384 median fork and recompute ms 3.2 137.39 
+Prefix 512 median fork and recompute ms 3.17 187.4 
+Prefix 640 median fork and recompute ms 2.32 179.16 
+Prior tokens 0 median paired savings per silent chunk in ms 1.977
+Prior tokens 128 median paired savings per silent chunk in ms 2.32
+Prior tokens 512 median paired savings per silent chunk in ms 2.605
+BURST ms or MiB. Unrounded values decide.
+Metric                    FIFO        V8        V9      V10C  Ablation  Unpaired       V11     Limit Gate vs V8/V9   vs C
+makespan_ms          12307.721  6243.180  6202.469  6189.437  6086.232  6719.479  6117.044  6091.518 MISS -1.170%
+ttft_p95_ms           8605.510  3371.753  3354.144  3346.644  3042.836  3307.879  3104.398  3316.703 PASS -7.238%
+peak_allocated_mib    3043.636  3027.948  3027.948  3027.538  3020.775  3035.084  3020.775  3027.948 PASS -0.223%
+burst_max_gap_ms       456.677   190.479   198.048   167.871   168.537   190.446   167.455   183.580 PASS -0.248%
+Exact fraction 1.0 ratio to FIFO 36.07% public latency formula 20
+V11 primary trials [3132.903, 3104.398, 3055.854]
+redirects [4, 4, 4]
+swaps [0, 0, 0]
+catchups [0, 0, 0]
+releases [0, 0, 0]
+shared_commits [24, 24, 24]
+extra_service [0, 0, 0]
+finish_barriers [0, 0, 0]
+reserves [0, 0, 0]
+peak_active [8, 8, 8]
+b2 commits between first two b3 tokens [0, 0, 0]
+PRESSURE ms or MiB. Unrounded values decide.
+Metric                    FIFO        V8        V9      V10C  Ablation  Unpaired       V11     Limit Gate vs V8/V9   vs C
+makespan_ms          14430.515  8332.797  8447.621  8318.056  8409.999  8160.782  8431.514  8264.043 MISS +1.364%
+ttft_p95_ms          12804.062  6695.418  6738.448  6608.581  6678.486  6448.853  6720.931  6579.504 MISS +1.700%
+worst_gap_p95_ms       395.691   158.500   142.878   135.561   138.826   126.387   133.669   139.236 PASS -1.396%
+peak_allocated_mib    3057.870  3083.373  3083.264  3083.264  3083.264  3083.264  3083.264  3083.373 PASS +0.000%
+delayed_max_ms         386.951   435.109   285.167   259.646   285.265   238.941   246.279   263.590 PASS -5.148%
+Exact fraction 1.0 ratio to FIFO 33.78% public latency formula 20
+V11 primary trials [151.677, 126.44, 133.669]
+redirects [0, 0, 0]
+swaps [25, 25, 25]
+catchups [14, 14, 14]
+releases [4, 4, 4]
+shared_commits [0, 0, 0]
+extra_service [17, 13, 13]
+finish_barriers [13, 13, 13]
+reserves [2, 6, 6]
+peak_active [8, 8, 8]
+Below 130 ms (optional) False
+Original gate 6 of 9. Regressions versus paired V10-C ['pressure/makespan_ms', 'pressure/ttft_p95_ms']
+V8/V9 misses ['burst/makespan_ms', 'pressure/makespan_ms', 'pressure/ttft_p95_ms'] other checks []
+HOLD. Retain V8 under the private rule. Review all misses.
+Negative latency/memory deltas favor V11. Intervals require 10 or more independent sessions.

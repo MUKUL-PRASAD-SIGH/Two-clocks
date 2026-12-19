@@ -1,0 +1,25 @@
+burst baseline V11 wins, ties and losses 4 0 0
+burst ablation V11 wins, ties and losses 0 1 3
+burst v8 V11 wins, ties and losses 4 0 0
+burst v9 V11 wins, ties and losses 4 0 0
+burst v10c V11 wins, ties and losses 2 0 2
+burst unpaired V11 wins, ties and losses 4 0 0
+burst TTFT 3112.6713 percent difference vs V8, V10-C, ablation, unpaired -4.028 -6.662 2.468 -6.826
+burst makespan 6181.8514 percent difference vs V8, V10-C, ablation, unpaired -0.834 0.5 1.426 -8.168
+burst MiB 3020.7754 percent difference vs V8, V10-C, ablation, unpaired -0.238 -0.223 0.0 -0.471
+burst burst_gap 183.3669 percent difference vs V8, V10-C, ablation, unpaired -9.936 9.563 9.833 -3.792
+Positions with identical V11 and ablation callback order 288
+Positions with identical V11 and ablation callback order 288
+Positions with identical V11 and ablation callback order 288
+Adjacent public duplicate callback separation, microseconds, min median max 3.721 5.065 21.56
+pressure baseline V11 wins, ties and losses 4 0 1
+pressure ablation V11 wins, ties and losses 4 1 0
+pressure v8 V11 wins, ties and losses 4 0 1
+pressure v9 V11 wins, ties and losses 4 1 0
+pressure v10c V11 wins, ties and losses 1 1 3
+pressure unpaired V11 wins, ties and losses 4 1 0
+pressure TTFT 6566.367 percent difference vs V8, V10-C, ablation, unpaired -1.347 0.446 -2.63 -1.953
+pressure makespan 8309.2257 percent difference vs V8, V10-C, ablation, unpaired 0.1 0.652 -1.995 -1.179
+pressure MiB 3083.2637 percent difference vs V8, V10-C, ablation, unpaired -0.004 0.0 0.0 0.0
+pressure steady_gap 134.4291 percent difference vs V8, V10-C, ablation, unpaired -8.278 2.292 -12.044 -2.648
+pressure delayed_gap 237.9186 percent difference vs V8, V10-C, ablation, unpaired -43.576 -7.509 -15.317 -2.265

@@ -1,0 +1,87 @@
+"""Test the full writer and audit with synthetic in-memory model outputs and a fake clock."""
+from contextlib import redirect_stdout
+import io
+import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace as Obj
+import unittest
+from unittest.mock import patch
+
+import practice
+import preflight
+import compare
+from submission import Engine
+from test_engine import fake
+from test_practice import Clock
+
+
+class DriverTest(unittest.TestCase):
+    def test_temporary_driver_and_corruption(self):
+        original=Path.cwd()
+        fixture=(original/'public-workloads.json').read_bytes()
+        def noop():
+            pass
+        timer=Clock()
+        cuda=Obj(get_device_name=lambda _: 'synthetic T4',device_count=lambda:1,
+                 get_device_capability=lambda:(7,5),synchronize=noop,empty_cache=noop,
+                 reset_peak_memory_stats=noop,max_memory_allocated=lambda:2**20)
+        torch=Obj(cuda=cuda,__version__='2.12.0+cu126',version=Obj(cuda='12.6'),float16=None)
+        tok=Obj(encode=lambda s,**kwargs:list(s.encode()),eos_token_id=0)
+        hf=Obj(__version__='5.15.1',AutoTokenizer=Obj(from_pretrained=lambda *a,**kw:tok),
+               Qwen2ForCausalLM=Obj(from_pretrained=lambda *a,**kw:Obj(to=lambda *_:Obj(eval=noop))))
+        def factory(ctx,mode):
+            def step(ids,cache,commit):
+                if mode=='optimized' and not commit:
+                    e.head_counter[0]+=1
+                timer.sleep(.022)
+                return fake(ids,cache,commit)
+            e=Engine(step,8,'baseline' if mode=='baseline' else 'optimized')
+            if mode!='baseline':
+                e.backend='piecewise'
+                e.transfer_limit=3
+                e.age_aware=True
+            e.separate=mode in ('optimized','ablation')
+            if mode in ('optimized','ablation'):
+                e.fork=lambda cache,n:cache[:n]
+            return e
+        driver=practice.replay
+        def replay(e,rows,pressure=False):
+            return driver(e,rows,pressure,timer.read,timer.sleep)
+        diagnostic=[dict(prompt=n,backend=b,host_ready_ms=[1.]*16)
+                    for n in (128,512,768) for b in ('eager','piecewise') for _ in range(2)]
+        with TemporaryDirectory() as folder, redirect_stdout(io.StringIO()), \
+             patch.dict('sys.modules',{'torch':torch,'transformers':hf}), \
+             patch.object(practice,'make_engine',factory),patch.object(practice,'replay',replay), \
+             patch.object(preflight,'verify',return_value=103), \
+             patch.object(preflight,'verify_silent',return_value=24), \
+             patch.object(preflight,'verify_prefix',return_value=20), \
+             patch.object(preflight,'measure_silent',return_value=[
+                 dict(prefix=n,body_ms=[1.]*8,full_ms=[2.]*8) for n in (0,128,512)]), \
+             patch.object(preflight,'measure_prefix',return_value=[
+                 dict(length=n,fork_ms=[1.]*6,prefill_ms=[2.]*6) for n in range(128,641,128)]), \
+             patch.object(preflight,'measure_decode',return_value=diagnostic):
+            try:
+                os.chdir(folder)
+                Path('public-workloads.json').write_bytes(fixture)
+                practice.main()
+                file=Path('results/practice.json')
+                self.assertFalse(file.with_suffix('.partial').exists())
+                data=json.loads(file.read_text())
+                self.assertEqual(data['environment']['gpu'],'synthetic T4')
+                # Exercise validation in a temporary directory only.
+                Path('reference_extract.json').write_text(json.dumps(dict(data,limits=compare.limits(data))))
+                self.assertFalse(compare.main())
+                trial=data['workloads']['pressure']['optimized']['trials'][0]
+                trial['reused_tokens']+=1
+                file.write_text(json.dumps(data))
+                with self.assertRaisesRegex(ValueError,'prompt token accounting'):
+                    compare.main()
+                trial['reused_tokens']-=1
+                next(iter(trial['token_ids'].values()))[0]+=1
+                file.write_text(json.dumps(data))
+                with self.assertRaisesRegex(ValueError,'first difference'):
+                    compare.main()
+            finally:
+                os.chdir(original)

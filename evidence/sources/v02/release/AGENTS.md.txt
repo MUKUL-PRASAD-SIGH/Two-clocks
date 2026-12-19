@@ -1,0 +1,153 @@
+# TwoClock | Codex handoff and repository instructions
+
+Use this file at the Git repository root, beside README.md. If the repository already has an AGENTS.md, preserve its instructions and merge the relevant sections. Apply these instructions to the entire project.
+
+## 1. Start here
+
+Build and maintain the private IICPC Winter AI Hackathon 2026 project **Drafts on Two Clocks**. The task is to serve Qwen2.5-1.5B with exact greedy output while reducing first-token delay for arrivals and token gaps for ongoing streams. The participant is working individually and must understand every submitted line.
+
+**Checkpoint as of 16 December 2026.** V1 and V2 public results are archived. V2 is the current measured candidate. First run the offline audit and nine CPU tests. Preserve both versions and check for newer evidence before acting.
+
+On opening a new workspace:
+
+1. Run the read-only checks below. Verify the intended owner, repository, branch, visibility and existing work. Do not paste credentials or URLs containing credentials into chat.
+2. If the checkout already contains files, compare them with the incoming snapshot. Keep unrelated files and user edits. Do not flatten a second project directory over the first.
+3. For an empty checkout, copy the contents of the supplied source bundle directly to the repository root, including .gitignore. Preserve the checkout’s .git directory. Do not initialize a nested repository. If only this document is available, request the V2 source and V1 results before claiming a working implementation.
+4. Run the CPU checks below, review changes and stop at the approval gate. No automatic commits or pushes.
+
+```sh
+git status --short --branch
+git branch --show-current
+git remote
+git log -3 --oneline
+```
+
+An empty repository has no commit log yet. Earlier local snapshots d460931 (V1) and ee2869d (V2) belong to the previous workspace. The source bundle contains files only. Do not assume these commits exist in the new repository.
+
+## 2. Mandatory review before each commit and push
+
+The owner requires a fresh approval for every commit and a separate approval for every push. This is an instruction to Codex, not a PIN or an enforced GitHub security control. Never ask for a password, PIN, token, or recovery code. Do not bypass approval through another tool, API, hook, or background job.
+
+Before a commit, present this checklist in chat and wait:
+
+- [ ] Confirm repository, private visibility, current branch and base commit or empty branch.
+- [ ] List every added, modified, renamed and deleted path, including untracked files intended for this commit.
+- [ ] Explain the change, risks, and any effects on inference or timings.
+- [ ] Show test results, skipped checks and unresolved failures.
+- [ ] Review the exact diff, including notebook cells, embedded archives and output files, for secrets, personal data, weights and unrelated content.
+- [ ] Show the proposed commit message and ask for **APPROVE COMMIT**.
+
+Stage only the reviewed paths. Recheck the staged diff before committing. A change in scope or file contents cancels the approval. One approval covers one commit. Do not amend or rewrite history without separate authorization.
+
+Before pushing, show the destination owner/repository, branch, exact commit SHA(s), remote status and visibility. Wait for **APPROVE PUSH** for that specific push. Never force-push. Do not merge, delete branches, change visibility, publish a release or change permissions without separate explicit approval. If the remote has diverged, stop and explain.
+
+## 3. File placement
+
+All paths are relative to the Git root. Keep the current flat Python layout so imports, test discovery and organizer paths continue to work.
+
+| Path | What belongs here |
+| --- | --- |
+| AGENTS.md | This private working handoff. Review before any publication. |
+| README.md | Public-facing purpose, architecture, pinned environment, reproduction command, measured results, limitations and credits. |
+| submission.py | Required judge entry point. Keep make_engine and the self-contained scheduler here. No downloads or model loading at import. |
+| practice.py | Public replay driver, local FIFO baseline selection, metric calculation and raw JSON writer. Never import it from the judged adapter. |
+| requirements.txt | Required root file. Empty is valid while the supplied environment is sufficient. Add only genuine additional dependencies. |
+| benchmark/__init__.py | Local package marker. |
+| benchmark/prepare_inputs.py | Organizer tokenizer and fixture preparation. Preserve the pinned checkpoint revision. |
+| benchmark/setup_t4.py | Organizer setup for disposable hosted Colab T4 runtimes. It changes installed packages. |
+| benchmark/requirements.txt and benchmark/requirements-t4.txt | Organizer dependency pins. Keep the two files together. |
+| adapter-canary.json and public-workloads.json | Unmodified organizer fixtures. Keep at root because scripts resolve these paths. |
+| check_adapter.py | Synthetic tensor canary on CUDA. Expected sequence is [5, 2, 0, 7]. |
+| test_engine.py and test_practice.py | CPU tests for scheduler, budgets, queueing, pacing, trigger timing, metrics and replay. |
+| notebooks/TwoClock_T4.ipynb | Original V1 Colab snapshot. |
+| notebooks/TwoClock_v2_T4.ipynb | V2 Colab snapshot. It embeds its own source. Editing the root files does not update the notebook. |
+| results/practice_v1.json | Archived original V1 T4 measurement. Keep unchanged. |
+| results/practice_v2.json | Validated V2 T4 download. Keep the raw bytes. |
+| results/practice.json | Required final raw output for the selected implementation. Generate with the documented command. Do not put V1 here while shipping V2. |
+| report.pdf | Required final 3–5 page participant-authored report. Add only when supplied by the participant. |
+| .gitignore | Ignore caches, virtual environments, partial runs, credentials, checkpoints and local downloads. Keep required JSON, notebooks and final PDF trackable. |
+
+If importing manually, extract TwoClock_v2.zip and copy the **contents** of TwoClock_v2/ into the root. Put both notebook files under notebooks/. The first Colab download named practice.json belongs at results/practice_v1.json. Never commit the project ZIP, participant kit ZIP, the full organizer documents, unrelated uploads, notebook credentials, model weights or transient logs. Verify redistribution permission for organizer assets and embedded copies before publication.
+
+## 4. Inference contract and experiment design
+
+- The judge calls make_engine(context, variant) for optimized or ablation, then engine.step(arrivals, emit). Use context.target, context.device and context.max_active. The local practice driver also uses baseline. Keep judge state fresh for every replay.
+- Each arrival has request_id, arrival_ms, prompt_ids and output_tokens. Queue excess work FIFO. Admit at most eight requests. Continue when arrivals is empty. Each request owns its KV cache.
+- Use the final prompt chunk’s logits for the first token. Feed the previous committed token into the next decode. Choose the lowest token ID on ties. Emit Python integers synchronously as soon as ready. Continue after EOS to the exact output budget. The judge allows up to eight commits per request per step. Current code emits at most one.
+- Never inspect future arrivals, identify fixtures by IDs, infer hidden cohort labels, delay ready tokens, or share request-derived state between timed trials. No outbound inference during replay.
+- Test 1–24 requests, prompt lengths 1–768, output lengths 1–64, repeated and near-matching prompts, irregular arrivals through 5,000 ms and queue overflow. Each replay has a 90-second deadline.
+- **Baseline** advances each decoder once in admission order, then processes one oldest-first prompt chunk of up to 128 tokens. One request per forward.
+- **V1 and V2 ablation** allow a second 128-token chunk when at least two prompts are pending and at most two decoders are active. Recheck after the first chunk. In the archived V1 run, ablation instead meant the FIFO baseline.
+- **V2 optimized** adds decode pacing. Streams whose original output budget is at most half the largest current decoding budget share one FIFO decode slot per step. Other decoders advance once each. This can increase gaps for short outputs. Check deferred_decodes and extra_chunks. Equal-budget traces do not exercise pacing.
+
+## 5. Reproduce and validate
+
+From the root, run these CPU checks before proposing a commit.
+
+```sh
+python -B -m unittest -v
+git diff --check
+git diff --cached --check
+```
+
+The CPU tests use synthetic inference and stand-in tokenization. For measured runs use a fresh Google Colab hosted runtime with one NVIDIA T4, FP16, PyTorch 2.12.0+cu126, CUDA 12.6, Transformers 5.15.1 and SDPA. Target is Qwen/Qwen2.5-1.5B at revision 8faed761d45a263340a0528343f099c05c9a4323. Run the following from the selected checkout.
+
+```sh
+python benchmark/setup_t4.py
+python check_adapter.py
+python practice.py
+```
+
+The last command alone reproduces results/practice.json after setup. Archive any prior measured output before rerunning. The V2 notebook downloads a copy under the name practice_v2.json. Preserve the versioned raw file and record the actual source revision used where known. Avoid inventing a Git SHA for a notebook snapshot.
+
+**Validation checklist for the next upload**
+
+1. Check environment fields and the two workloads, each with baseline, optimized and ablation, three trials each. Reject incomplete files. Verify peak_allocated_mib per trial and request-keyed token_ids, scheduled_arrival_ms and commit_ms.
+2. Validate request keys, token counts, timestamp order, scheduled releases and full token sequences against the local baseline on every trial. Compare with the V1 tokens if the fixtures and target match. Log the first mismatch by request and position. A shared local wrapper cannot prove independent oracle correctness.
+3. For Pressure, the earliest fourth steady-token commit starts the delayed release clock. Verify each offset relative to that trigger. Only the driver sees steady labels.
+4. Recompute each trial’s nearest-rank p95 using rank ceil(0.95 × n). TTFT is first commit minus scheduled arrival. Pressure uses the largest consecutive gap per steady stream, then p95 across the four maxima. Makespan is last commit minus earliest scheduled arrival. Compare medians of three runs.
+5. Require exactness in all three optimized runs for latency eligibility. Median makespan must stay within 125% of baseline on both workloads. Pressure median p95 TTFT must also stay within 125%. Compare optimized against same-run ablation to isolate pacing. Inspect shorter streams for regressions.
+6. Summarize actual measurements, including regressions and peak GPU memory. If a change fails, preserve the evidence and propose a focused fix. Do not fabricate measurements, silently discard trials or present public estimates as official scores.
+
+## 6. Measured V1 checkpoint
+
+Median of three public T4 trials per variant. All 5,472 emitted positions across the 18 trials agreed with the corresponding first local baseline sequences.
+
+| Metric | Baseline | V1 optimized | V1 ablation |
+| --- | ---: | ---: | ---: |
+| Burst p95 TTFT, ms | 8227.61 | 7359.86 | 7928.51 |
+| Burst makespan, ms | 11652.33 | 11704.67 | 11508.91 |
+| Pressure p95 TTFT, ms | 12264.73 | 12020.37 | 12207.90 |
+| Pressure p95 worst gap, ms | 323.38 | 392.24 | 400.63 |
+| Pressure makespan, ms | 13705.00 | 13572.65 | 13631.31 |
+
+V1 reduced Burst TTFT by about 10.5%. Pressure worst gap increased by about 21.3% against baseline. The baseline-equivalent ablation also varied substantially. Avoid attributing the whole regression to one mechanism. In the median optimized Pressure trial, six other commits occurred inside the 392 ms gap. See V2 below for the pacing comparison.
+
+## V2 public T4 measurements
+
+Run `python audit_results.py` from the root to verify the archived reference, scheduled releases, token counts, timestamp metrics and eligibility guards offline. The check compares results/practice.json against the archived local V1 baseline. It cannot establish independent judge correctness. The V2 download is preserved unchanged in results/practice_v2.json and initially copied to results/practice.json.
+
+Medians of three trials per variant. All 18 trials passed local checks. All 5,472 token positions matched the V1 local reference.
+
+| Metric | FIFO baseline | V2 optimized | V2 ablation |
+| --- | ---: | ---: | ---: |
+| Burst p95 TTFT, ms | 8241.95 | 7358.29 | 7759.93 |
+| Burst makespan, ms | 11781.46 | 11746.99 | 11599.30 |
+| Burst peak allocated MiB | 3043.64 | 3043.91 | 3043.91 |
+| Pressure p95 TTFT, ms | 12186.14 | 11169.69 | 12123.37 |
+| Pressure p95 worst gap, ms | 328.67 | 255.69 | 433.62 |
+| Pressure makespan, ms | 13646.91 | 13670.96 | 13618.60 |
+| Pressure peak allocated MiB | 3057.87 | 3078.02 | 3057.95 |
+| Pressure delayed requests, median of trial maximum gaps, ms | 332.74 | 4356.33 | 390.64 |
+
+Pacing deferred 70 decode turns per optimized Pressure trial and zero on Burst. Burst differences between optimized and ablation cannot be credited to pacing. In each optimized Pressure trial the largest delayed-request gap was between p3’s first two tokens (4348.42, 4356.33 and 4486.68 ms). The current FIFO slot repeatedly serves its head until completion. The scored steady-stream metric excludes these delayed requests. The hidden suite can have different output budgets.
+
+**Next experiment.** Preserve V2. In a separate candidate, rotate the served short request to the back of its group after each token, keeping one shared turn per step. Add a deterministic fairness test with competing short streams. Compare all-stream gaps, first-token latency, makespan and exactness on fresh T4 replays. Rotating can delay slot release for queued requests. Do not promote this idea without measurements.
+
+## 7. Release criteria
+
+- The README must contain setup, one reproduction command, design entry points, variant definitions, results provenance, limitations, third-party credits and AI assistance disclosure. Keep future work distinct from completed measurements.
+- The participant must write and type the technical narrative and interpretation. Codex may check calculations and file placement. The report must cover hypothesis, design, measurements, analysis of a real change and limitation, contributions and AI assistance. Link raw JSON and include exact fractions, latency metrics, makespan and peak memory.
+- Verify a clean checkout on the pinned runtime. Confirm required paths README.md, submission.py, requirements.txt, report.pdf and results/practice.json. Do not create empty placeholders for missing evidence.
+- Registration is individual. General rules require privacy through the deadline, while the track brief requests a public repository before it. Keep private pending organizer clarification and explicit owner approval. Submission window in the supplied rules is 23 December 2026 at 00:00 through 29 December 2026 at 23:59 IST. Check organizer updates before release.
+- After the approved final push, verify the remote SHA and give the participant the repository URL and full commit SHA. Do not submit externally on their behalf without authorization.

@@ -1,0 +1,122 @@
+burst baseline guards True median of replay maxima outside steady 425.96
+burst optimized guards True median of replay maxima outside steady 137.41
+burst ablation guards True median of replay maxima outside steady 138.78
+burst v8 guards True median of replay maxima outside steady 197.76
+burst v9 guards True median of replay maxima outside steady 212.63
+burst v10a guards True median of replay maxima outside steady 204.66
+burst v10b guards True median of replay maxima outside steady 170.75
+burst v10c guards True median of replay maxima outside steady 172.47
+burst v11 guards True median of replay maxima outside steady 163.11
+burst v12 guards True median of replay maxima outside steady 136.94
+burst unpaired guards True median of replay maxima outside steady 180.02
+pressure baseline guards True median of replay maxima outside steady 388.03
+pressure optimized guards True median of replay maxima outside steady 231.1
+pressure ablation guards True median of replay maxima outside steady 227.33
+pressure v8 guards True median of replay maxima outside steady 421.0
+pressure v9 guards True median of replay maxima outside steady 265.86
+pressure v10a guards True median of replay maxima outside steady 444.94
+pressure v10b guards True median of replay maxima outside steady 424.89
+pressure v10c guards True median of replay maxima outside steady 275.39
+pressure v11 guards True median of replay maxima outside steady 245.2
+pressure v12 guards True median of replay maxima outside steady 182.38
+pressure unpaired guards True median of replay maxima outside steady 231.54
+20064 token positions agree with the archived local V1 reference
+199 additional output positions agree with isolated execution
+Separate profile optimized p5 2 to 3 gap 231.115 ms
+silent 5 calls. Host and stream ms (overlap) 128.749 153.078
+prefill 0 calls. Host and stream ms (overlap) 0 0
+decode 3 calls. Host and stream ms (overlap) 97.228 71.315
+fork 0 calls. Host and stream ms (overlap) 0 0
+Separate profile ablation p3 4 to 5 gap 224.769 ms
+silent 5 calls. Host and stream ms (overlap) 132.02 152.538
+prefill 0 calls. Host and stream ms (overlap) 0 0
+decode 3 calls. Host and stream ms (overlap) 92.39 71.934
+fork 0 calls. Host and stream ms (overlap) 0 0
+Median host-ready decode 128 eager 42.858 ms
+Median host-ready decode 128 piecewise 20.16 ms
+Median host-ready decode 512 eager 35.12 ms
+Median host-ready decode 512 piecewise 22.149 ms
+Median host-ready decode 768 eager 35.032 ms
+Median host-ready decode 768 piecewise 23.547 ms
+Prefix 128 median fork and recompute ms 2.24 40.34 
+Prefix 256 median fork and recompute ms 2.31 73.04 
+Prefix 384 median fork and recompute ms 2.27 104.97 
+Prefix 512 median fork and recompute ms 2.2 136.5 
+Prefix 640 median fork and recompute ms 3.25 220.37 
+Prior tokens 0 median paired savings per silent chunk in ms 3.137
+Prior tokens 128 median paired savings per silent chunk in ms 2.416
+Prior tokens 512 median paired savings per silent chunk in ms 2.415
+BURST ms or MiB, lower wins. Gate uses unrounded values.
+Metric                     FIFO         V8         V9       V10A       V10B       V10C        V11        V12   GPU-only   Unpaired        V13      Limit Status and best prior source
+makespan_ms           11878.113   6341.595   6472.887   6355.223   6305.342   6277.739   6180.907   5558.992   5515.888   6510.751   5550.243   5439.644 MISS practice_v12 (1).json +2.033%
+ttft_p95_ms            8222.520   3299.167   3438.967   3416.663   3245.363   3244.604   3133.763   2894.647   2865.410   3166.738   2884.653   2825.697 MISS practice_v12 (1).json +2.086%
+peak_allocated_mib     3043.636   3028.112   3027.975   3027.948   3027.538   3027.538   3020.646   3011.887   3011.887   3034.217   3011.887   3002.129 MISS practice_v12.json / ablation +0.325%
+burst_max_gap_ms        425.955    197.757    212.626    204.660    170.746    172.466    163.112    136.936    138.778    180.019    137.406    133.693 MISS practice_v12 (1).json +2.777%
+Exact fraction 1.0 ratio to FIFO 35.08% public latency formula 20
+V13 primary trials [2807.699, 2884.653, 2966.169]
+redirects [4, 4, 4]
+swaps [0, 0, 0]
+catchups [0, 0, 0]
+holds [0, 0, 0]
+releases [0, 0, 0]
+shared_commits [48, 48, 48]
+finish_barriers [0, 0, 0]
+peak_active [8, 8, 8]
+resident_positions [1256, 1256, 1256]
+kv_roundtrips [0, 0, 0]
+moved_positions [0, 0, 0]
+tail_holds [0, 0, 0]
+PRESSURE ms or MiB, lower wins. Gate uses unrounded values.
+Metric                     FIFO         V8         V9       V10A       V10B       V10C        V11        V12   GPU-only   Unpaired        V13      Limit Status and best prior source
+makespan_ms           14184.879   8427.720   8495.724   8434.337   8438.830   8446.170   8491.816   8205.755   8213.745   8234.615   8232.597   7868.626 MISS practice_v12 (1).json +4.626%
+ttft_p95_ms           12421.828   6710.450   6731.007   6757.455   6701.111   6705.227   6743.559   6861.937   6589.841   6581.017   6569.750   6390.289 MISS practice_v10b.json / v9_control +2.808%
+worst_gap_p95_ms        391.396    149.753    136.158    151.598    153.730    132.514    131.511    118.300    117.686    118.158    118.418    113.003 MISS practice_v12 (1).json / unpaired +4.791%
+peak_allocated_mib     3057.870   3083.373   3083.264   3083.291   3083.373   3083.264   3083.264   3058.131   3072.350   3051.131   3051.131   3048.373 MISS practice_v12.json / ablation +0.090%
+delayed_max_ms          388.026    421.003    265.862    444.944    424.895    275.388    245.198    182.383    227.329    231.537    231.102    182.383 MISS v12 live +26.712%
+Exact fraction 1.0 ratio to FIFO 30.26% public latency formula 20
+V13 primary trials [118.553, 118.418, 117.76]
+redirects [0, 0, 0]
+swaps [30, 30, 30]
+catchups [20, 20, 20]
+holds [13, 13, 13]
+releases [0, 0, 0]
+shared_commits [0, 0, 0]
+finish_barriers [0, 0, 0]
+peak_active [8, 8, 8]
+resident_positions [3119, 3119, 3119]
+kv_roundtrips [9, 9, 9]
+moved_positions [6964, 6964, 6964]
+tail_holds [13, 13, 13]
+Below 130 ms True
+V13 wins/ties/losses vs v8 live 9 0 0
+V13 wins/ties/losses vs v9 live 9 0 0
+V13 wins/ties/losses vs v10a live 9 0 0
+V13 wins/ties/losses vs v10b live 9 0 0
+V13 wins/ties/losses vs v10c live 9 0 0
+V13 wins/ties/losses vs v11 live 9 0 0
+V13 wins/ties/losses vs v12 live 4 1 4
+V13 wins/ties/losses vs practice.json 9 0 0
+V13 wins/ties/losses vs practice_v10a.json 9 0 0
+V13 wins/ties/losses vs practice_v10b.json 7 0 2
+V13 wins/ties/losses vs practice_v10c (1).json 7 0 2
+V13 wins/ties/losses vs practice_v10c.json 9 0 0
+V13 wins/ties/losses vs practice_v11 (1).json 9 0 0
+V13 wins/ties/losses vs practice_v11.json 8 0 1
+V13 wins/ties/losses vs practice_v2.json 9 0 0
+V13 wins/ties/losses vs practice_v4.json 9 0 0
+V13 wins/ties/losses vs practice_v5.json 9 0 0
+V13 wins/ties/losses vs practice_v6.json 9 0 0
+V13 wins/ties/losses vs practice_v7.json 9 0 0
+V13 wins/ties/losses vs practice_v8.json 9 0 0
+V13 wins/ties/losses vs practice_v9.json 9 0 0
+V13 wins/ties/losses vs practice_v12.json 2 1 6
+V13 wins/ties/losses vs practice_v12 (1).json 1 1 7
+Legacy V8/V9 checks 9 of 9
+Prior comparison including live pre-V12 controls 7 /9
+Original shortfalls, V13 and prior target [('ttft_p95_ms', 6569.749785999957, 6390.28918000005), ('peak_allocated_mib', 3051.130859375, 3057.8701171875)]
+Seven protected rows vs live V12. Regressions [('burst/burst_max_gap_ms', 0.343), ('pressure/makespan_ms', 0.327), ('pressure/worst_gap_p95_ms', 0.099), ('pressure/delayed_max_ms', 26.712)]
+Optimized versions and seven live controls 1 strict wins of 9
+Including 68 extra archived controls. Strict wins 0 / 9. Ties 0 Misses 9
+Strict exceptions ['burst/makespan_ms MISS', 'burst/ttft_p95_ms MISS', 'burst/peak_allocated_mib MISS', 'burst/burst_max_gap_ms MISS', 'pressure/makespan_ms MISS', 'pressure/ttft_p95_ms MISS', 'pressure/worst_gap_p95_ms MISS', 'pressure/peak_allocated_mib MISS', 'pressure/delayed_max_ms MISS'] other checks []
+HOLD. Retain V8 under the private rule. Review all misses.
+Negative latency/memory deltas favor V13. Intervals require 10 or more independent sessions.
