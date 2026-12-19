@@ -1,0 +1,14 @@
+Assumptions: silent share 0.35, 0.50, 0.65 / copy 0.25, 1, 4, 10 ms / service multiplier 0.90, 1, 1.10
+burst 36 paired scenarios. V6 minus V5 minimum / median / maximum and strict improvements
+TTFT -138.6 -109.15 -76.21 36
+other gap -247.34 -215.0 -184.93 36
+makespan -187.41 -143.8 -98.51 36
+peak positions -66 -59.0 -59 36
+reused 512 512.0 512 0
+pressure 36 paired scenarios. V6 minus V5 minimum / median / maximum and strict improvements
+TTFT -36.1 -15.0 23.42 27
+steady gap -0.0 1.39 13.69 0
+other gap -81.73 -63.08 -39.79 36
+makespan -186.14 -148.12 -99.34 36
+peak positions -378 -378.0 -378 36
+reused 512 512.0 512 0

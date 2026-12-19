@@ -1,0 +1,21 @@
+Synthetic milliseconds only. Delayed max, steady max, TTFT p95, makespan.
+ablation 0 [4527.0, 225.0, 11360.0, 13428.0]
+optimized 0 [855.0, 225.0, 11900.0, 13428.0]
+optimized 1 [855.0, 225.0, 11288.0, 13428.0]
+optimized 2 [855.0, 225.0, 10892.0, 13428.0]
+optimized 3 [855.0, 225.0, 10892.0, 13428.0]
+Public shape with 30% jitter, 200 seeds
+delayed medians 4531.3 852.7 improve/tie/regress 200 0 0 regress >5% 0
+steady medians 261.8 260.3 improve/tie/regress 70 102 28 regress >5% 0
+TTFT medians 11345.0 10878.8 improve/tie/regress 200 0 0 regress >5% 0
+makespan medians 13408.4 13412.7 improve/tie/regress 86 0 114 regress >5% 0
+Random pressure, 200 seeds
+delayed medians 5594.2 603.7 improve/tie/regress 174 16 10 regress >5% 8
+steady medians 334.4 315.6 improve/tie/regress 101 42 57 regress >5% 43
+TTFT medians 8930.9 9055.3 improve/tie/regress 52 37 111 regress >5% 65
+makespan medians 18992.8 18984.0 improve/tie/regress 86 31 83 regress >5% 0
+Independent seeds 1000 to 1999, random pressure, 1000 cases
+delayed medians 5382.7 577.8 improve/tie/regress 862 73 65 regress >5% 46
+steady medians 344.5 318.1 improve/tie/regress 518 181 301 regress >5% 223
+TTFT medians 9381.6 9411.4 improve/tie/regress 342 174 484 regress >5% 254
+makespan medians 19288.2 19285.4 improve/tie/regress 416 139 445 regress >5% 0

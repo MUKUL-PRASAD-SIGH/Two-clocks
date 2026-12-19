@@ -1,0 +1,25 @@
+Synthetic only, independent 30% service jitter, 20 ms decode, 40 ms prompt call, 1 ms per fork.
+Each row gives V5 and V6 medians, then faster/lower, unchanged, slower/higher and >5% worse.
+Burst equal 2500 traces, prefix reuse in 1257
+TTFT 1698.6 1319.87 1036 821 643 424
+other gap 248.89 209.21 1421 883 196 85
+makespan 7546.19 7299.29 1448 788 264 0
+peak positions 2355.5 2407.5 387 862 1251 827
+Pressure equal 2500 traces, prefix reuse in 1610
+TTFT 3856.05 4131.48 1164 287 1049 794
+steady gap 333.15 275.26 1943 324 233 113
+other gap 393.81 308.14 2036 255 209 98
+makespan 11599.58 11296.23 1910 230 360 0
+peak positions 3325.5 3546.5 465 238 1797 1181
+Burst mixed 2500 traces, prefix reuse in 1292
+TTFT 2428.59 2004.92 1280 1047 173 22
+other gap 265.64 271.46 1017 1072 411 210
+makespan 9390.44 9126.74 1372 994 134 0
+peak positions 3003.0 3045.0 320 1106 1074 409
+Pressure mixed 2500 traces, prefix reuse in 1612
+TTFT 4345.02 3913.79 1661 653 186 18
+steady gap 188.58 190.7 706 938 856 364
+other gap 344.98 347.06 1250 682 568 249
+makespan 11204.55 10788.13 1743 593 164 0
+peak positions 3396.0 3494.5 420 740 1340 451
+10000 paired scheduler checks complete

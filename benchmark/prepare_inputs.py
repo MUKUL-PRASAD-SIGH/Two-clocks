@@ -6,7 +6,7 @@ from pathlib import Path
 
 TARGET = "Qwen/Qwen2.5-1.5B"
 TARGET_REVISION = "8faed761d45a263340a0528343f099c05c9a4323"
-PUBLIC_DATA = Path(__file__).resolve().parents[1] / "public-workloads.json"
+PUBLIC_DATA = Path(__file__).resolve().parent / "fixtures" / "public-workloads.json"
 
 
 def prepare(manifest, tokenizer):

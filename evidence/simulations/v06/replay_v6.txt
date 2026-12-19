@@ -1,0 +1,9 @@
+ms TTFT, steady gap, nonsteady gap, makespan, logical positions, reused tokens, transfers
+burst v5 3484.9 0 413.21 6742.48 2618 0 45
+burst prefix 3426.27 0 395.58 6593.23 2622 512 45
+burst age 3837.02 0 198.21 6742.48 2544 0 0
+burst both 3363.9 0 198.21 6593.23 2559 512 0
+pressure v5 6897.75 159.18 534.34 8705.25 4257 0 4
+pressure prefix 6781.9 157.13 548.66 8546.78 4263 512 4
+pressure age 6993.71 164.69 441.74 8705.25 3872 0 4
+pressure both 6875.67 159.18 464.97 8546.78 3879 512 4

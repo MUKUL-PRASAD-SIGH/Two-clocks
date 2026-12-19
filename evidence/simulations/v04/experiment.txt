@@ -1,0 +1,19 @@
+burst 0 [4507.13, 2933, 0, 205.94]
+burst 1 [3948.03, 2888, 0, 375.16]
+burst 2 [3706.87, 2634, 0, 385.41]
+burst 3 [3383.04, 2618, 0, 383.86]
+pressure 0 [6586.33, 4651, 153.22, 518.15]
+pressure 1 [6540.97, 4257, 153.22, 518.15]
+pressure 2 [6540.97, 4257, 153.22, 518.15]
+pressure 3 [6540.97, 4257, 153.22, 518.15]
+Columns: TTFT, peak KV positions, steady gap, other gap (synthetic ms)
+Equal-budget bursts
+0 7334.81 6193.26 improved 366 worse 46
+1 3175.5 3251.5 improved 208 worse 235
+2 0.0 0.0 improved 0 worse 0
+3 197.99 380.93 improved 3 worse 429
+Pressure
+0 3917.41 3917.41 improved 0 worse 0
+1 3496.0 3496.0 improved 0 worse 0
+2 188.01 188.01 improved 0 worse 0
+3 350.1 350.1 improved 0 worse 0

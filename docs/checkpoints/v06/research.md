@@ -1,0 +1,227 @@
+# TwoClock V6 | Exact block reuse and waiting time
+
+For the full experiment sequence, see the [V1–V17 history](../../history.md), [session receipts](../../../results/) and [evidence map](../../../evidence/README.md). This engineering log describes the root V6 implementation. Earlier checkpoint files moved to [docs/checkpoints](../) and offline outputs to [evidence/simulations](../../../evidence/simulations/).
+
+**Engineering log · 17 December 2026.** This page records the design, offline evidence, and measured T4 outcome. V6 has a completed public T4 run; it is not automatically promoted because its Pressure steady-gap p95 regressed. See [docs/checkpoints/v06/status.md](status.md) for the audited trial summary. The historical V5 and V4 notes follow below.
+
+## Measured V6 T4 checkpoint · 17 December 2026
+
+The downloaded `results/v06/practice_v6.json` passed `audit_results.py` and `compare.py`. It records the pinned T4 environment, 103 graph checks, 20 prefix-branch checks, 24 timed trials, 12 post-run decode diagnostics, and six copy/recompute samples at each of five prefix lengths. All 7,296 emitted token positions match the archived local V1 reference; the organizer's oracle is independent.
+
+Against the archived V5 median, V6 Burst TTFT improved from 3,484.90 to 3,429.00 ms, its maximum inter-token gap improved from 413.21 to 197.70 ms, and makespan improved from 6,742.48 to 6,621.20 ms. Pressure TTFT improved slightly, from 6,897.75 to 6,881.71 ms, while its scored steady-gap p95 increased from 159.18 to 163.78 ms. All public practice guards passed, but the Pressure gap increase remains a trade-off to review. V5 stays available as rollback.
+
+## What the kit requires
+
+The participant brief and evaluation sheet in the supplied kit govern the experiment. A single hosted Colab T4, the pinned Qwen2.5-1.5B base target in FP16 and the prescribed stack are required. The eight hidden traces vary prompt content, release times, lengths and budgets. A queue may contain 24 requests. At most eight may be active. Each request may emit at most eight synchronous integer tokens per step through its full budget. The driver withholds the steady label. Caching may use prompt information already seen within this replay. The next replay must start empty.
+
+For Burst, optimize p95 time from scheduled arrival to first commit. For Pressure, take the maximum consecutive pause in each of four steady streams and nearest-rank p95 over those four maxima. The latter is the largest of the four. The earliest fourth steady commit triggers delayed arrivals. Median makespan must stay at or below 125% of the matching baseline on both workloads. Pressure first-token p95 has the same guard. All three runs must match the oracle for latency eligibility. Half the baseline primary latency reaches the per-trace scoring cap. Official correctness uses the worst exact-request fraction across three trials per trace.
+
+V5 was already inside both public latency caps. Its Burst worst pause grew to 413.21 ms, against 182.80 ms for paired V4. The main opportunity was to reduce that pause while preserving the scored metrics. The T4 comparison is designed to reject a regression even when the public formula hides it.
+
+## Research decisions
+
+| Hypothesis and evidence | Decision for this round | How to challenge it |
+| --- | --- | --- |
+| [SGLang and RadixAttention](https://arxiv.org/abs/2312.07104) and [ChunkAttention](https://arxiv.org/abs/2402.15220) exploit prefix structure. [vLLM’s implementation notes](https://docs.vllm.ai/en/stable/design/prefix_caching/) describe full-block caching. | Scan at most eight active streams for exact token equality. Copy a matching prefix and leave the destination’s last prompt chunk intact. No radix tree or hash collision risk is needed at this scale. | Compare full V6 against the identical scheduler with reuse disabled. Check hit count, recomputed tokens, actual copy time and memory. |
+| [Transformers 5.15.1 cache internals](https://huggingface.co/docs/transformers/v5.15.1/cache_explanation) and the [DynamicCache API](https://huggingface.co/docs/transformers/v5.15.1/internal/generation_utils) describe layer storage and append behavior. | Clone keys and values along the sequence axis into a fresh DynamicCache. Protect the donor from subsequent child writes. | Verify separate storage pointers, layer content, position advancement and full logits after unequal suffixes and three generated steps. |
+| [Fairness in Serving Large Language Models](https://www.usenix.org/conference/osdi24/presentation/sheng) tracks service across clients. [Etalon](https://arxiv.org/abs/2407.07000) studies streaming experience. | Use intervening model calls as a cheap waiting-time signal. Log gaps outside the scored streams. This heuristic has no formal fairness bound and does not implement VTC or the fluidity index. | V5 policy versus V6 without reuse separates the effect of scheduling. Inspect high-percentile delays and individual stalls. |
+| [Sarathi-Serve](https://www.usenix.org/conference/osdi24/presentation/agrawal) studies chunked prefill and decode interference. [PyTorch numerical accuracy](https://docs.pytorch.org/docs/2.12/notes/numerical_accuracy.html) explains why changing batching may alter floating-point results. | Keep one request per forward and preserve every original 128-token boundary. Use scheduling to change which request runs next. | Interleave unequal lengths. Reject any mismatch against the single-request reference. |
+| [PagedAttention](https://arxiv.org/abs/2309.06180) and [vAttention](https://arxiv.org/abs/2405.04437) study memory placement and fragmentation. | Defer a custom allocator. The public V5 peaks are about 3 GiB and occupancy is bounded by eight active streams. Replacing attention adds numerical and deployment risk. | Profile memory traffic and allocator stalls on the pinned T4 before changing cache layout. |
+| [KIVI](https://arxiv.org/abs/2402.02750) compresses KV data. [SpecInfer](https://arxiv.org/abs/2305.09781) explores speculative verification. | Avoid lossy cache compression, eviction of required context, and changed verification shapes in this build. Quality preservation in another evaluation cannot certify each greedy token here. | Revisit only with an exact verification path and T4 evidence that the saved work exceeds overhead. |
+
+The thresholds below are engineering choices from this project. The cited sources supply context. No paper’s benchmark speedup is transferred to this hardware.
+
+## Invariants and example
+
+For source prompt length S and destination length D, the largest eligible prefix is 128 times the integer part of min(S, D−1) divided by 128. Decrease by a block until the token arrays match from position zero. A disagreement at index 127 prevents reuse. A disagreement at index 128 allows the first 128 positions. A 512-token identical prompt can reuse 384 positions. A 513-token destination can reuse 512, then its single-token tail still follows the prefill path.
+
+Causal attention at a prefix position cannot depend on later prompt tokens. The pinned model uses full attention, and both requests use identical chunk boundaries and positions for the reused part. Every copy excludes generated positions. Every child has independent storage. The final target prefill produces token one. This gives a reason to expect equality, which the notebook tests numerically.
+
+On completion, a source can reserve one branch for an already arrived, untouched destination. Total outstanding reservations are at most 512 positions. The destination consumes its reservation exactly once. An unreserved destination can use an active decoder. The retained pool can hold a shorter match than a later donor would offer. Hidden prompts can also be entirely distinct. In either case ordinary prefill remains correct. Logical resident positions count active and retained positions at model-call boundaries. Allocator transients during clone and concatenation are visible only in the measured memory peak.
+
+## Scheduling experiment
+
+When requests wait, a decoder exists, all arrived original output budgets agree and at least seven requests are unfinished, run at most six decode calls. Choose the decoder nearest completion, preferring the longer prompt on ties. Once the oldest decoder has waited at least max(6, floor(1.5 × decoder count)) intervening model calls, give it priority. Re-evaluate after every call. Admit longer waiting prompts first in these rounds. For mixed sizes, preserve V5 rotation, with a second short-stream turn when the next candidate has waited 12 calls. No clock is read to identify a workload. Calls differ in cost, so this is a soft priority rule.
+
+A first prototype used a fixed six-call threshold. It reduced pauses but increased equal-budget Pressure median first-token time from about 3.49 s to 4.90 s in the first 2,500 cases of that class. With many decoders almost every call went to the oldest stream, which delayed releasing a slot. The scaled rule leaves some turns for early completions. A blanket extra short turn in the mixed queue also increased simulated steady gaps. The final rule restricts those extra turns to aged streams.
+
+## Reproducible offline checks
+
+Run `python -B -m research.replay_v6`. The program reconstructs V5 callback intervals from the three archived optimized trials. For an interval with unobserved prefill calls it assigns half to those calls and half to the terminating call. It preserves chronological service samples by call type. Replaying the V5 schedule must reconstruct every original callback within 0.001 ms. Alternative schedules consume samples in a different order. Matching public topic indices stand in for shared token sequences in this simulation only. The judge adapter receives actual token IDs and never reads the manifest. Copying costs 1 ms per branch in the central scenario.
+
+| Arm | Burst TTFT | Burst max gap | Pressure TTFT | Steady gap | Delayed gap | Burst / Pressure resident positions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| V5 reconstructed | 3,484.90 | 413.21 | 6,897.75 | 159.18 | 534.34 | 2,618 / 4,257 |
+| V5 plus prefix reuse only | 3,426.27 | 395.58 | 6,781.90 | 157.13 | 548.66 | 2,622 / 4,263 |
+| V6 without prefix reuse | 3,837.02 | 198.21 | 6,993.71 | 164.69 | 441.74 | 2,544 / 3,872 |
+| V6 combined | 3,363.90 | 198.21 | 6,875.67 | 159.18 | 464.97 | 2,559 / 3,879 |
+
+Times are estimated medians in ms. In these public shapes 512 prompt positions were reused per workload. First-token gains can evaporate if prefixes are missing. Reuse by itself worsened the delayed gap. Scheduling by itself raised the first-token estimate on both workloads. The measured T4 run now resolves this public-trace case, but not the hidden suite.
+
+Run `python -B -m research.sensitivity_v6` for 36 scenarios per workload. It varies the silent interval split, overall service rate and copy costs from 0.25 to 10 ms. Burst maximum gap fell by 185–247 ms in the sweep. Pressure steady gap moved by about 0 to +13.69 ms and first-token latency improved in 27 of 36 scenarios. These are sensitivity ranges from the same three traces. They are not confidence intervals.
+
+Run `python -B -m research.stress_v6` for 10,000 fresh paired traces, seeds 134000 through 143999. Each trace uses 20 ms decode and 40 ms prefill service, uniform ±30% jitter and 1 ms per copy. Synthetic budgets, prompt sharing, near misses, lengths, arrival offsets and pressure triggers vary. The simulator checks completion, exact output counts, the callback limit, conservation of prompt positions and drained state. Toy-model token correctness is tested separately. No GPU computation occurs.
+
+| Group of 2,500 | Median TTFT V5 → V6, ms | Median gap V5 → V6, ms | Gap >5% worse | Peak positions >5% worse |
+| --- | ---: | ---: | ---: | ---: |
+| Burst, equal budgets | 1,699 → 1,320 | 249 → 209 | 85 | 827 |
+| Burst, variable budgets | 2,429 → 2,005 | 266 → 271 | 210 | 409 |
+| Pressure, equal budgets | 3,856 → 4,131 | 333 → 275 | 113 | 1,181 |
+| Pressure, variable budgets | 4,345 → 3,914 | 189 → 191 | 364 | 451 |
+
+For Burst the diagnostic gap covers all streams. For Pressure it covers steady streams. No simulated makespan increased by more than 5% versus V5. Memory preservation and steady latency remain open risks. See replay_v6.txt, sensitivity_v6.txt and stress_v6.txt for the full offline output.
+
+## What changes the decision
+
+The 24-trial notebook rotates the three required modes and interleaves the V5 policy control. The measured V6 run reduced Burst gaps and improved makespan, but increased the scored Pressure steady gap against V5. Prefix copying was faster than recomputing at all five measured prefix lengths, but the end-to-end effect and scheduling contribution remain workload-dependent. Keep V5 available while reviewing the pressure regression and hidden-suite risk. The participant must independently interpret the real run in the required hand-typed report.
+
+---
+
+# TwoClock V5 | Releasing KV cache earlier under queue pressure
+
+Engineering notes, 16 December 2026. The following projections are offline counterfactuals. V4 is the paired control. The measured V5 results are in docs/checkpoints/v05/status.md.
+
+## Post-run review
+
+The V5 T4 run measured 3,485 ms Burst TTFT versus the 3,383 ms simulation. Pressure TTFT was 6,898 ms versus 6,541 ms projected. Occupancy counts matched. Measured savings were 8.59 and 10.77 MiB versus paired V4. The observed Burst worst-gap median rose to 413 ms from 183 ms. The same-session V4 control and official-style FIFO are different comparators. See docs/checkpoints/v05/status.md for the complete table and trial-level concerns. Keep the earlier projections below separate from measurements.
+
+## Mechanism and controls
+
+V4 spent 8.55 MiB more peak allocated memory on both public workloads than its paired eager control. The constant difference is consistent with persistent graph storage but does not identify the cause. V5 targets overlapping live caches. It never alters allocator statistics, discards useful KV entries, swaps tensors to host, changes precision, or delays already computed outputs.
+
+A turn is one ordinary greedy forward and immediate commit. While requests wait for admission, or blocked prefill work remains, check that all arrived unfinished requests have equal original output budgets. Select the decoder with least remaining work, breaking ties in favor of the larger prompt. Up to three longer-running peers may give up one turn each. The selected job receives those turns after its normal turn. During prefill recovery alone the transfer cap is one. Never transfer more than needed to finish. A skipped peer is protected on the next round, including across a transition to mixed budgets. A decoder can emit at most four tokens per step, within the official eight-token limit. No workload labels or request IDs determine eligibility.
+
+The original V4 schedule applies without transfers. Both V4 and V5 run identical single-request graph decode. The experiment isolates the scheduling policy. The driver also records the maximum live count of cached token positions immediately before cache release. The first output is produced by prefill and therefore does not add a KV position until it becomes the next input.
+
+## Public trace replay
+
+Run python -B -m research.experiment. The V4 timestamps are divided into chronological decode and prefill service times. Half of a callback interval with unobserved intermediate prefill work is allocated to that silent work. Reapply costs in order within each class as scheduling changes. Preserve scheduled arrivals and Pressure trigger semantics. This method cannot predict real allocator peaks, device jitter, cache-length effects, or extra scheduler cost. Peak positions are logical occupancy. The peak need not occur during the same operation as the allocator maximum.
+
+| Transfer cap | Burst TTFT ms | Burst positions | Burst worst gap ms | Pressure TTFT ms | Pressure positions | Steady gap ms | Delayed gap ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0, V4 control | 4507 | 2933 | 206 | 6586 | 4651 | 153 | 518 |
+| 1 | 3948 | 2888 | 375 | 6541 | 4257 | 153 | 518 |
+| 2 | 3707 | 2634 | 385 | 6541 | 4257 | 153 | 518 |
+| 3, candidate | 3383 | 2618 | 384 | 6541 | 4257 | 153 | 518 |
+
+Three transfers minimized replayed Burst first-token delay among the tested caps. It also increased Burst interruptions. With 28 KiB per live position, differences of 315 and 394 positions equal 8.61 and 10.77 MiB of logical KV payload. V4 already reached the public Pressure latency score cap under the practice formula. The delayed gap and Burst inter-token gaps remain important engineering checks outside that score.
+
+## Generalization checks
+
+The deterministic stress harness uses 500 equal-budget burst traces and 500 variable-budget pressure traces with 5–24 requests, varying prompts, 20 ms decode and 40 ms prefill costs with uniform ±30% jitter. Pressure budgets are drawn independently. The mechanism did not change any of the 500 mixed Pressure outcomes. The public Pressure change occurs during recovery after the larger jobs finish. This policy is deliberately narrow.
+
+In 500 synthetic bursts, TTFT improved in 366 cases and worsened in 46. Logical peak positions improved in 208 and worsened in 235. Median peak positions rose from 3175.5 to 3251.5. The worst token gap increased in 429 cases. Do not infer universal memory savings or claim latency gains without measurements. Inspect experiment.txt for all outputs. If the trade-off is unacceptable, retain V4 and investigate smaller turn budgets or profile graph storage directly.
+
+## Background
+
+The scheduling and fairness foundations remain [Orca](https://www.usenix.org/conference/osdi22/presentation/yu), [Fairness in Serving Large Language Models](https://www.usenix.org/conference/osdi24/presentation/sheng) and [PagedAttention](https://arxiv.org/abs/2309.06180). The specific transfer rule is a project hypothesis. No theorem from these papers guarantees its performance. The complete V4 literature review follows.
+
+# TwoClock V4 | Can faster single-token execution preserve V3 fairness?
+
+Engineering research log · 16 December 2026 · Public T4 results received
+
+**Decision.** Keep the V3 scheduling order and change how a single decode executes. Test piecewise CUDA graph replay for the fixed portions of Qwen2.5. Keep a fresh eager V3 control. This isolates the execution change from scheduling, batching, quantization, speculative proposals and prefix caching. See the measured checkpoint below for the subsequent T4 run.
+
+## Measured V4 checkpoint · 16 December 2026
+
+The uploaded practice_v4.json reports Tesla T4, 103 full-logit preflight checks and 18 public replays. All 5,472 token positions matched the archived V1 reference. Verified graph counts per optimized trial were 276 Burst and 308 Pressure, with zero in controls. All benchmark guards passed. The hidden oracle is independent.
+
+| Median metric | Paired V3 | V4 |
+| --- | ---: | ---: |
+| Burst p95 TTFT, ms | 7942.37 | 4507.13 |
+| Pressure p95 TTFT, ms | 10790.40 | 6586.33 |
+| Steady worst gap, ms | 252.20 | 153.22 |
+| Delayed worst gap, ms | 821.46 | 518.15 |
+| Burst makespan, ms | 11685.73 | 6617.28 |
+| Pressure makespan, ms | 13792.57 | 8265.11 |
+| Burst peak MiB | 3043.91 | 3052.46 |
+| Pressure peak MiB | 3095.93 | 3104.48 |
+
+All four latency goals passed. The largest delayed gap across optimized runs was 519.12 ms. The strict memory goal failed by 8.55 MiB on each workload. Keep V3 for rollback and review before promotion. Paired eager versus graph median host-ready decode times in ms were 44.56 versus 19.36 at 128 tokens, 35.23 versus 21.00 at 512 and 34.87 versus 22.46 at 768. The original source-only ZIP predates these results.
+
+Receipt SHA-256 `3bff33ce7b1c1f52af8fde5cffbe57ef659ffa55c1684d55541573e3d8388beb`
+
+## 1. What the data actually establish
+
+Each public workload contains 12 requests. Nearest-rank p95 is the slowest request in each. For four steady streams the scored gap is the single largest gap. Median throughput can therefore rise without improving either score. The private traces vary, so a 24-request run uses rank 23 and need not behave like the public case.
+
+| Public workload | Prompt forwards | Decode forwards | Decode share by count | V3 median TTFT | V3 median makespan |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Burst | 30 | 276 | 90.2% | 8,040 ms | 11,669 ms |
+| Pressure | 52 | 308 | 85.6% | 11,275 ms | 13,786 ms |
+
+For each request, sum ceil(prompt length / 128) and output budget minus one. The last prompt forward commits token one. Counts measure opportunity, not wall time. The trace does not identify CPU dispatch time, attention kernels, bandwidth, Python time, copies, or per-layer allocations.
+
+In the V3 run, Pressure's delayed gap fell from 4,448 to 872 ms against paired V2. The scored steady gap fell from 350 to 325 ms, still above the earlier 256 ms. In the first optimized trial the delayed gap reached 985 ms. The pressure allocation increased 17.91 MiB. In Burst no short-stream deferrals occurred, so tuning only the rotation mechanism has little leverage there. See V3_RESULTS.md and raw JSON in results/.
+
+## 2. Literature review and selection
+
+This is a targeted review of single-device serving, numerical reproducibility and scheduling. The following are primary papers or preprints. Speedups published for other GPUs, models or workloads are not applied to TwoClock. The participant kit controls the benchmark.
+
+| Evidence | Relevance and V4 decision |
+| --- | --- |
+| [Orca, OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/yu) | Iteration-level scheduling lets requests enter and leave a running service. Retain V3 step boundaries. A future batch experiment must handle divergence and per-request positions. |
+| [Sarathi-Serve, OSDI 2024](https://www.usenix.org/conference/osdi24/presentation/agrawal) | Chunked prompt work protects ongoing decodes. Preserve the 128-token forward size and recovery limits. That also removes a source of numerical change. |
+| [Fairness in Serving Large Language Models, OSDI 2024](https://www.usenix.org/conference/osdi24/presentation/sheng) | Token service matters. Preserve round-robin within the paced group. Client-level guarantees from this paper cannot be claimed for a per-request heuristic. |
+| [Etalon](https://arxiv.org/abs/2407.07000) and [Revisiting SLO and Goodput Metrics](https://arxiv.org/abs/2410.14257) | Aggregate statistics can hide interruptions. Retain every callback, report the delayed maximum separately and prohibit intentional buffering. |
+| [PagedAttention, SOSP 2023](https://arxiv.org/abs/2309.06180) | Block allocation addresses KV fragmentation and sharing. At eight streams and 831 maximum cached positions, specialized allocation adds complexity before evidence of capacity pressure. |
+| [SGLang](https://arxiv.org/abs/2312.07104) | Radix-style prefix sharing can remove common work. Hidden reuse is unknown. Cache must be trial-local, bounded, with branch-safe ownership. Defer to an isolated experiment. |
+| [FlashAttention](https://arxiv.org/abs/2205.14135) | Tiling reduces memory traffic. Algebraic exactness does not ensure matching FP16 greedy tokens under different reductions. Keep the pinned SDPA path. |
+| [FlashDecoding++](https://arxiv.org/abs/2311.01282) | Flat matrix shapes and split decoding deserve profiling. Changing attention partitions could change reduction order. The context cap also limits long-sequence gains. |
+| [FlashInfer](https://arxiv.org/abs/2501.01005) | Shows how dynamic request metadata and specialized attention interact. No custom attention library or new CUDA dependency is added here. |
+| [DeepSpeed Inference](https://arxiv.org/abs/2207.00032) | Kernel fusion and execution overhead are distinct optimization levers. First reuse existing modules so numerical differences can be diagnosed without changing kernels deliberately. |
+| [Hybrid JIT-CUDA Graph Optimization](https://arxiv.org/abs/2604.23467) | A preprint on separating static and dynamic work. We capture static pieces and keep variable attention eager. No JIT kernel or reported speedup is imported. |
+| [TaxBreak](https://arxiv.org/abs/2603.12465) | Motivates decomposing inference overhead. Measure host-ready one-token time separately and log factory cost. These diagnostics cannot independently prove the fraction attributable to launch overhead. |
+| [Fast Inference from Transformers via Speculative Decoding, ICML 2023](https://proceedings.mlr.press/v202/leviathan23a) | Proposals can amortize target computation when acceptance is high. Here exact greedy verification, rollback, the eight-commit bound and extra model traffic all matter. Defer until acceptance and verifier parity are measured. |
+| [LLM-42](https://arxiv.org/abs/2601.17768) | An independent determinism approach using verification. Our preflight checks sampled prefixes only. It is not a proof of global determinism. |
+| [DistServe](https://arxiv.org/abs/2401.09670) | Separating prefill and decode hardware can address interference. Multiple devices are outside this challenge. The measurement distinction is still useful. |
+| [FlexGen](https://arxiv.org/abs/2303.06865) | Offloading targets memory-constrained throughput. V3 used roughly 3 GiB allocated on a 16 GB GPU. Offload would add transfers to latency-sensitive work. |
+
+## 3. Hardware and software constraints
+
+- [NVIDIA T4 specifications](https://www.nvidia.com/en-us/data-center/tesla-t4/) list 16 GB and 320+ GB/s. As an order-of-magnitude thought experiment, reading 3.0 GB once at 320 GB/s takes about 9.4 ms. Actual reads, cache residency, achieved bandwidth, compute, and launches differ. This is neither a prediction nor a hard latency bound.
+- [Qwen configuration](https://huggingface.co/Qwen/Qwen2.5-1.5B/blob/main/config.json) gives 28 layers, 12 query heads, 2 KV heads and width 1536. Head size is 128. FP16 K and V together cost 28 × 2 × 2 × 128 × 2 = 28,672 bytes per token. Eight caches of 831 positions contain about 181.8 MiB of raw KV entries. Weights, workspaces, allocator peaks and transient concatenations are additional. The code uses the pinned target revision, and reads layer dimensions from the live model.
+- [PyTorch 2.12 numerical accuracy](https://docs.pytorch.org/docs/2.12/notes/numerical_accuracy.html) explains how batched and sliced operations may differ. Batching remains promising, but one flipped greedy ID can invalidate latency points for a trace. A top-two logit margin alone cannot prove exactness without an error bound.
+- [PyTorch 2.12 CUDA graphs](https://docs.pytorch.org/docs/2.12/notes/cuda.html#cuda-graphs) require stable addresses, a side-stream warmup and careful lifetime management. The shared capture pool requires ordered, nonconcurrent replay. [vLLM's CUDA graph design](https://docs.vllm.ai/en/stable/design/cuda_graphs/) describes the piecewise strategy. This code does not load vLLM.
+- [Transformers 5.15.1 Qwen2](https://huggingface.co/docs/transformers/v5.15.1/en/model_doc/qwen2) and [KV cache](https://huggingface.co/docs/transformers/v5.15.1/cache_explanation) describe positions and dynamic state. Internal Python helpers are version sensitive. The precise installed helper signatures could not be verified in this CPU workspace. The notebook inspects the installed SDPA entry and tests actual calls before timing.
+
+## 4. How a token moves through V4
+
+1. The driver supplies a loaded FP16 target. Each factory builds fresh graph objects and buffers. Three dry passes through fixed segments use dummy values on a side stream. No request cache or prompt is retained. Factory time is reported separately.
+2. All prompt forwards, including one-token tails, call the original target. Only streams with a previously emitted token enter the new path. Position equals that request's current KV length.
+3. Segment zero embeds the last token, forms rotary embeddings and runs the first layer's normalization and Q/K/V projections. Rotary position is applied to Q and K.
+4. Outside capture, append the current key and value to the corresponding dynamic layer. For a single unpadded query all prior keys and the new key are visible. Use the installed Transformers SDPA helper. The attention result goes into a stable buffer.
+5. Each middle segment finishes one layer's output projection, residual, normalization, MLP and residual, then projects the next layer. The final segment finishes the last layer, normalizes and computes logits. A 28-layer target has 29 graph replays and 28 eager attention calls per decode. Kernel work remains. Reduced host dispatch is the hypothesis.
+6. Argmax and the host integer transfer occur outside capture. Immediately emit. The next graph call may overwrite shared storage. One engine must run serially on one stream. No graph, output tensor, or cache is shared across trials.
+
+Graph buffers may increase peak allocation. Pool reuse reduces duplication but is safe only in the stated order. V4 may lose if graph launch and tensor copies offset any dispatch savings. If preflight fails, stop and retain V3. Never relabel eager output as graph performance.
+
+## 5. Reconstructed timing sensitivity
+
+Run `python -B -m research.sensitivity_v4`. It rebuilds each V3 optimized commit sequence and verifies all six control traces within 0.001 ms. It partitions elapsed time that contains silent prefills using three assumed shares, 35%, 50% and 65%. Each scenario preserves service order within each operation class and rescales only decode intervals. Arrivals and triggers run through the replay driver. No neural inference occurs. See v4_sensitivity.txt for the complete sweep.
+
+| Assumed reduction in decode time | Burst p95 TTFT, ms | Pressure p95 TTFT, ms | Scored steady gap, ms | Delayed gap, ms |
+| --- | ---: | ---: | ---: | ---: |
+| 0%, recorded V3 | 8,040 | 11,275 | 325 | 872 |
+| 20% | 6,588–6,676 | 9,262–9,409 | 270–278 | 714–728 |
+| 40% | 5,137–5,312 | 7,249–7,543 | 214–230 | 556–584 |
+| 50% | 4,411–4,630 | 6,242–6,610 | 187–201 | 477–512 |
+| 60% | 3,685–3,948 | 5,235–5,677 | 159–176 | 398–440 |
+
+These ranges reflect assumptions, not confidence intervals. At 40% the 5 s Burst and 200 ms steady objectives still fail in this model. At 50% one steady scenario narrowly misses. We do not know whether graphs will save even 20%. Cold starts, GPU frequency, cache length effects and host contention are not predicted.
+
+## 6. Experiment and decision
+
+The three variants are FIFO baseline, V3 eager ablation and V4 optimized. Rotate order across three rounds per family. Warm up and reset peak allocation for each fresh replay. The preflight runs separately and checks 103 full logit vectors across interleaved lengths 1, 127, 128, 129, 255, 512, 767 and 768, plus a 63-step continuation. At length 768 that reaches cache length 831. An extra diagnostic follows all timed trials at prompt lengths 128, 512 and 768. It reverses mode order and logs 32 host-ready decode samples per mode per length after conditioning. It includes launch and host transfer time. It is outside benchmark scoring.
+
+Require the correct backend and 276 or 308 graph decodes per optimized replay. Check every token against the local baseline and the archived reference. Respect the official 125% guards. Independently compare TTFT, makespan, steady gap and peak memory to both same-session V3 and historical V3. Report every increase. Require every delayed maximum below 800 ms for the project goal. Review Burst below 5,000 ms, Pressure TTFT below 9,000 ms and steady gap below 200 ms separately. These are project goals only.
+
+| Observed result | Next action |
+| --- | --- |
+| Import or capture failure | Keep the traceback and version printout. Inspect the local helper contract and captured operations. Use a fresh runtime after invalid CUDA capture. |
+| Logits differ | Locate the earliest differing layer, position, rotary computation, attention mask or cache update. Keep strict checks. |
+| Decode improves but TTFT stalls | Inspect admission delay and per-request prefill timeline before changing policy. |
+| More memory | Separate persistent graph allocations from KV growth using an untimed memory profile. Never hide persistent memory by subtracting it from official peaks. |
+| No reproducible decode improvement | Retain V3 and profile attention and cache concatenation. Only then consider isolated batching or a different capture boundary. |
+
+The organizing team retains the independent oracle and hidden traces. The participant writes the technical report in their own words. These are engineering notes and source links for evaluation.
