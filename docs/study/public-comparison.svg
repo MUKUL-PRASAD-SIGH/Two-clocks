@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 222" role="img">
+<title>V17 and FIFO, median of three public T4 replays per arm</title>
+<rect width="960" height="222" rx="14" fill="#101d31"/>
+<g font-family="system-ui, sans-serif" fill="#f3f6ff">
+<text x="28" y="32" font-size="14" fill="#adbed5">PUBLIC T4   /   SEED 170001   /   MEDIAN OF THREE REPLAYS</text>
+<path d="M480 53V198" stroke="#344760"/>
+<text x="28" y="76" font-size="21" font-weight="600">Burst · first token p95</text>
+<text x="28" y="112" font-size="16">FIFO</text>
+<rect x="85" y="98" width="220.00" height="16" rx="4" fill="#9aafcb"/>
+<text x="452" y="112" text-anchor="end" font-size="17">8,008.76 ms</text>
+<text x="28" y="148" font-size="16">V17</text>
+<rect x="85" y="134" width="75.54" height="16" rx="4" fill="#5ce0c1"/>
+<text x="452" y="148" text-anchor="end" font-size="17">2,749.96 ms</text>
+<text x="28" y="190" font-size="16" fill="#5ce0c1">65.7% lower than same-session FIFO</text>
+<text x="506" y="76" font-size="21" font-weight="600">Pressure · steady gap p95</text>
+<text x="506" y="112" font-size="16">FIFO</text>
+<rect x="563" y="98" width="220.00" height="16" rx="4" fill="#9aafcb"/>
+<text x="930" y="112" text-anchor="end" font-size="17">413.14 ms</text>
+<text x="506" y="148" font-size="16">V17</text>
+<rect x="563" y="134" width="60.46" height="16" rx="4" fill="#5ce0c1"/>
+<text x="930" y="148" text-anchor="end" font-size="17">113.54 ms</text>
+<text x="506" y="190" font-size="16" fill="#5ce0c1">72.5% lower than same-session FIFO</text>
+</g>
+</svg>
