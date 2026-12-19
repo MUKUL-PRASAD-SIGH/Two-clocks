@@ -1,0 +1,13 @@
+# Preserve the byte hashes of archived inputs across Windows and Linux.
+results/** -text
+Notebooks/** -text
+labs/** -text
+evidence/** -text
+tests/archive/** -text
+tests/test_segments.py -text
+docs/checkpoints/** -text
+docs/track/** -text
+docs/study/TwoClock_Blue_Paper.html -text
+submission.py -text
+benchmark/requirements*.txt -text
+benchmark/fixtures/** -text

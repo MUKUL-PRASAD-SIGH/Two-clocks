@@ -1,0 +1,16 @@
+__pycache__/
+*.partial
+
+.env
+.env.*
+.venv/
+.ipynb_checkpoints/
+*.safetensors
+*.pt
+*.pem
+*.zip
+
+# Preserve the versioned run and source bundles.
+!/results/v1[567]/*/*.zip
+!/labs/v1[67]/TwoClock_V1[67]_Lab.zip
+/results/practice.json
