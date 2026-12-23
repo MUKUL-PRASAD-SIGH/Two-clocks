@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="324" viewBox="0 0 960 324" role="img" aria-labelledby="title desc">
+<title id="title">Drafts on Two Clocks</title>
+<desc id="desc">V1 Pressure, replay 2. Six other streams emit tokens between tokens 43 and 44 of s0. Positions follow the measured timestamps.</desc>
+<rect width="960" height="324" rx="20" fill="#0b1525"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#f4f6ff">
+<text x="40" y="44" font-size="17" fill="#66efce" font-weight="700" text-anchor="start">IICPC   /   WINTER AI HACKATHON 2026</text>
+<text x="38" y="111" font-size="57" fill="#ffffff" font-weight="700" text-anchor="start">Drafts on Two Clocks</text>
+<text x="41" y="149" font-size="24" fill="#b2c4da" font-weight="400" text-anchor="start">One GPU. Four live streams. Who gets the next token?</text>
+<g transform="translate(736 95)" stroke="#66efce" stroke-linecap="round">
+<circle r="59" fill="none" stroke-width="2" opacity=".35"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(0)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(30)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(60)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(90)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(120)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(150)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(180)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(210)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(240)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(270)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(300)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(330)"/>
+<path d="M-21 -12L0 0" stroke-width="6"/><path d="M0 0V-35" transform="rotate(55)" stroke-width="4"/><circle r="5" fill="#66efce"/></g>
+<g transform="translate(865 95)" stroke="#ffbe6a" stroke-linecap="round">
+<circle r="59" fill="none" stroke-width="2" opacity=".35"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(0)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(30)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(60)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(90)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(120)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(150)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(180)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(210)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(240)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(270)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(300)"/>
+<path d="M0 -50v6" stroke-width="3" transform="rotate(330)"/>
+<path d="M-21 -12L0 0" stroke-width="6"/><path d="M0 0V-35" transform="rotate(145)" stroke-width="4"/><circle r="5" fill="#ffbe6a"/></g>
+<rect x="20" y="182" width="920" height="124" rx="14" fill="#14243a"/>
+<text x="52" y="218" font-size="19" fill="#66efce" font-weight="600" text-anchor="start">s0  /  token 43</text>
+<text x="908" y="218" font-size="19" fill="#66efce" font-weight="600" text-anchor="end">s0  /  token 44</text>
+<text x="480" y="220" font-size="26" fill="#ffbe6a" font-weight="700" text-anchor="middle">392.24 ms</text>
+<path d="M65 249H895" stroke="#7690af" stroke-width="2"/>
+<circle cx="65.0" cy="249" r="9" fill="#66efce" stroke="#14243a" stroke-width="4"/>
+<circle cx="177.3" cy="249" r="9" fill="#ffbe6a" stroke="#14243a" stroke-width="4"/>
+<text x="177.3" y="284" font-size="20" fill="#ffbe6a" font-weight="600" text-anchor="middle">s1</text>
+<circle cx="277.1" cy="249" r="9" fill="#ffbe6a" stroke="#14243a" stroke-width="4"/>
+<text x="277.1" y="284" font-size="20" fill="#ffbe6a" font-weight="600" text-anchor="middle">s2</text>
+<circle cx="366.6" cy="249" r="9" fill="#ffbe6a" stroke="#14243a" stroke-width="4"/>
+<text x="366.6" y="284" font-size="20" fill="#ffbe6a" font-weight="600" text-anchor="middle">s3</text>
+<circle cx="478.6" cy="249" r="9" fill="#ffbe6a" stroke="#14243a" stroke-width="4"/>
+<text x="478.6" y="284" font-size="20" fill="#ffbe6a" font-weight="600" text-anchor="middle">p3</text>
+<circle cx="598.7" cy="249" r="9" fill="#ffbe6a" stroke="#14243a" stroke-width="4"/>
+<text x="598.7" y="284" font-size="20" fill="#ffbe6a" font-weight="600" text-anchor="middle">p4</text>
+<circle cx="716.0" cy="249" r="9" fill="#ffbe6a" stroke="#14243a" stroke-width="4"/>
+<text x="716.0" y="284" font-size="20" fill="#ffbe6a" font-weight="600" text-anchor="middle">p5</text>
+<circle cx="895.0" cy="249" r="9" fill="#66efce" stroke="#14243a" stroke-width="4"/>
+<text x="51" y="284" font-size="17" fill="#b2c4da" font-weight="600" text-anchor="start">0 ms</text>
+<text x="908" y="284" font-size="17" fill="#b2c4da" font-weight="600" text-anchor="end">+392 ms</text>
+</g>
+</svg>

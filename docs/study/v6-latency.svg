@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="244" viewBox="0 0 960 244" role="img" aria-labelledby="title desc">
+<title id="title">V6 versus FIFO on public T4 practice</title>
+<desc id="desc">Each panel scales to its own FIFO median. Shorter bars mean less waiting.</desc>
+<rect width="960" height="244" rx="20" fill="#0b1525"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#f4f6ff">
+<path d="M480 24V220" stroke="#324258"/>
+<text x="32" y="45" font-size="25" fill="#f4f6ff" font-weight="600" text-anchor="start">Burst  /  first token</text>
+<text x="32" y="100" font-size="36" fill="#66efce" font-weight="700" text-anchor="start">58.0% less waiting</text>
+<text x="32" y="151" font-size="19" fill="#b2c4da" font-weight="600" text-anchor="start">FIFO</text>
+<rect x="98" y="135" width="212.00" height="17" rx="5" fill="#8296b1"/>
+<text x="448" y="151" font-size="20" fill="#ffffff" font-weight="600" text-anchor="end">8,171.88 ms</text>
+<text x="32" y="199" font-size="19" fill="#b2c4da" font-weight="600" text-anchor="start">V6</text>
+<rect x="98" y="183" width="88.96" height="17" rx="5" fill="#66efce"/>
+<text x="448" y="199" font-size="20" fill="#ffffff" font-weight="600" text-anchor="end">3,429.00 ms</text>
+<text x="512" y="45" font-size="25" fill="#f4f6ff" font-weight="600" text-anchor="start">Pressure  /  worst gap</text>
+<text x="512" y="100" font-size="36" fill="#ffbe6a" font-weight="700" text-anchor="start">61.5% less waiting</text>
+<text x="512" y="151" font-size="19" fill="#b2c4da" font-weight="600" text-anchor="start">FIFO</text>
+<rect x="578" y="135" width="212.00" height="17" rx="5" fill="#8296b1"/>
+<text x="928" y="151" font-size="20" fill="#ffffff" font-weight="600" text-anchor="end">425.38 ms</text>
+<text x="512" y="199" font-size="19" fill="#b2c4da" font-weight="600" text-anchor="start">V6</text>
+<rect x="578" y="183" width="81.62" height="17" rx="5" fill="#ffbe6a"/>
+<text x="928" y="199" font-size="20" fill="#ffffff" font-weight="600" text-anchor="end">163.78 ms</text>
+</g>
+</svg>
