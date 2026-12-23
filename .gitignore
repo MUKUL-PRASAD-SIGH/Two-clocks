@@ -14,3 +14,5 @@ __pycache__/
 !/results/v1[567]/*/*.zip
 !/labs/v1[67]/TwoClock_V1[67]_Lab.zip
 /results/practice.json
+
+!/studies/0[1-9]/*.zip
