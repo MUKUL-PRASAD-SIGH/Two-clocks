@@ -1,5 +1,7 @@
 # TwoClock V6 | Exact block reuse and waiting time
 
+**Receipt verification, 23 December 2026.** Run `python -B -m benchmark.compare results/practice.json` on the packaged run. The original V6 file has SHA-256 `e3fc12276cc74accb06306d35391ef98844706e1b0e97e48782d150b20e6e38c`. The [runbook](../../../README.md) separates this result from the later experiments.
+
 For the full experiment sequence, see the [V1–V17 history](../../history.md), [session receipts](../../../results/) and [evidence map](../../../evidence/README.md). This engineering log describes the root V6 implementation. Earlier checkpoint files moved to [docs/checkpoints](../) and offline outputs to [evidence/simulations](../../../evidence/simulations/).
 
 **Engineering log · 17 December 2026.** This page records the design, offline evidence, and measured T4 outcome. V6 has a completed public T4 run; it is not automatically promoted because its Pressure steady-gap p95 regressed. See [docs/checkpoints/v06/status.md](status.md) for the audited trial summary. The historical V5 and V4 notes follow below.
