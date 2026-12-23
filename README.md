@@ -1,4 +1,9 @@
-# Drafts on Two Clocks
+# Drafts on Two Clocks · Research
+
+**Mukul Prasad** · [Studies 01–09](studies/) · [All trace and arm medians](studies/medians.csv) · [File hashes](studies/inventory.csv)
+
+This branch extends the V17 experiments with synthetic workloads. For the IICPC adapter and official practice paths, use `main`. The V1–V17 archive below provides the starting point for these studies.
+
 
 **IICPC Winter AI Hackathon 2026**  ·  Algorithmic Inference & LLM Theory  ·  **Mukul Prasad**
 
