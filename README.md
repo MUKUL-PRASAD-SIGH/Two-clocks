@@ -33,7 +33,9 @@ TTFT runs from scheduled arrival to first commit. For Pressure, take each steady
 
 Use a fresh, disposable Colab T4 session with internet access. Setup replaces runtime packages and removes torchaudio. The measured stack uses FP16, PyTorch 2.12.0+cu126, Transformers 5.15.1 and [Qwen/Qwen2.5-1.5B at the pinned revision](https://huggingface.co/Qwen/Qwen2.5-1.5B/tree/8faed761d45a263340a0528343f099c05c9a4323). Keep assertions enabled.
 
-From the repository root, run `python benchmark/setup_t4.py` once, then `python -m benchmark.check_adapter`. Stop if the environment check or either canary fails. The empty [requirements.txt](requirements.txt) declares no additional packages.
+From the repository root, run `python benchmark/setup_t4.py` once, then `python -m benchmark.check_adapter`. This synthetic check covers greedy ties and EOS handling. Stop if setup or either adapter mode fails. The empty [requirements.txt](requirements.txt) declares no additional packages.
+
+**Official PS1 Qwen canary** · Run `python -m benchmark.check_oracle` after setup. It uses the [organizer’s 16-token prompt](benchmark/fixtures/public-oracle.json) and checks that baseline, ablation and optimized each emit `[16, 13, 220, 16]`. On a mismatch, inspect the reported mode and zero-based token index before benchmarking. This standalone check leaves practice results untouched. The archived V6 session predates this reference and has no recorded official canary result.
 
 **Reproduce the public measurements with one command**
 
@@ -159,7 +161,7 @@ python -B -m research.verify_evidence
 python -B -m benchmark.compare results/v06/practice_v6.json
 ```
 
-The first command runs 30 root CPU tests. The second verifies file hashes, notebook structure, ZIP integrity, V17 source identity and the reported trial summaries. The last runs the V6 audit and paired comparisons, including all 7,296 token positions against the local V1 reference. These checks cannot establish CUDA equivalence on a new machine.
+The first command runs 33 root CPU tests. The second verifies file hashes, notebook structure, ZIP integrity, V17 source identity and the reported trial summaries. The last runs the V6 audit and paired comparisons, including all 7,296 token positions against the local V1 reference. These checks cannot establish CUDA equivalence on a new machine.
 
 For the V6 scheduling projections run `python -B -m research.replay_v6`, `python -B -m research.sensitivity_v6` and `python -B -m research.stress_v6`. Their [saved outputs](evidence/simulations/) use modeled service costs. Run `python -B -m research.compare_v3` for the archived V3 comparison. Historical utilities live under [research/](research/).
 

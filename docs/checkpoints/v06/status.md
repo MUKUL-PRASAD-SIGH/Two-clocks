@@ -2,6 +2,8 @@
 
 **IICPC packaging update, 23 December 2026.** The [judge-facing JSON](../../../results/practice.json) is a byte-for-byte copy of the [archived V6 run](../../../results/v06/practice_v6.json). Rerunning practice replaces the working copy. The adapter and measurements remain unchanged.
 
+The official PS1 canary arrived after this measurement. No official canary pass is claimed for V6. See the [official reference](../../../benchmark/fixtures/public-oracle.json) and [checker](../../../benchmark/check_oracle.py).
+
 This checkpoint describes the root adapter. See the [V1–V17 history](../../history.md) for later notebooks, controls and raw runs.
 
 **17 December 2026 · Hosted NVIDIA T4 practice run complete.** V6 was the measured candidate at this checkpoint. Keep V5 and V4 as rollback options: the public Pressure steady-gap p95 regressed against both the same-session V5 control and the archived V5 result. This public run does not establish a score on the organizer's hidden suite.

@@ -57,6 +57,7 @@ The V6 source is merged into this repository's existing layout. Keep the standal
 | benchmark/practice.py | Public inputs, 24 timed replays, raw callbacks, controlled trial order and postrun diagnostic. |
 | benchmark/preflight.py | Untimed exact-logit checks and decode diagnostic on the assigned T4. |
 | benchmark/ and root requirements.txt | Organizer installation, dependencies, and tokenizer code. Empty root file indicates no extra dependencies. |
+| benchmark/fixtures/public-oracle.json, benchmark/check_oracle.py | Official PS1 Qwen canary. Run separately on the pinned T4. Never expose reference tokens to the adapter. |
 | benchmark/fixtures/public-workloads.json, benchmark/fixtures/adapter-canary.json, benchmark/check_adapter.py | Unmodified fixtures and synthetic CUDA adapter check. |
 | tests/test_engine.py, test_practice.py, test_v4.py, test_segments.py, test_v5.py, test_v6.py, test_driver_v6.py | CPU coverage. No claim of CUDA verification. |
 | results/v01/practice_v1.json through results/v06/practice_v6.json | Versioned raw data. Never overwrite archived V1–V6 results. |
@@ -76,7 +77,7 @@ Practice retains FIFO baseline and adds a separate V5 control with both V6 chang
 
 ## 5. Result intake and validation
 
-1. Follow README.md. Offline checks are python -B -m unittest -q, python -B -m research.replay_v6, python -B -m research.sensitivity_v6 and python -B -m research.stress_v6. The full suite has 30 tests and the notebook has 26. Do not install Colab packages in the offline workspace.
+1. Follow README.md. Offline checks are python -B -m unittest -q, python -B -m research.replay_v6, python -B -m research.sensitivity_v6 and python -B -m research.stress_v6. The full suite has 33 tests and the notebook has 26. Do not install Colab packages in the offline workspace.
 2. The current V6 artifact at results/v06/practice_v6.json passed audit_results.py and compare.py. Preserve its bytes and keep the original V5 file. For any future run, save the download separately and validate it in a temporary copy of the matching project before replacing the working results/practice.json.
 3. The current artifact checks all 7,296 output positions against local V1, scheduled arrivals, Pressure trigger, memory peaks, cache accounting, graph decode counts, setup time and control flags. A local match is not an independent oracle. Inspect the first differing request and index if a future validation fails.
 4. Compute nearest-rank p95 inside each run and the median of three runs. Require exactness and check the 125% makespan guards and Pressure TTFT guard. Compare V6 to the paired V5, the archived V5, and the scheduling-only ablation. Review every flag including delayed gaps and peak allocated MiB. Keep internal stretch goals separate from eligibility.
