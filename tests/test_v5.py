@@ -1,10 +1,10 @@
 import unittest
 from collections import Counter
-from submission import Engine
+from research.v06.submission import Engine
 from research.simulate import stress,rows
 from tests.test_engine import fake,req
 from tests.test_practice import Clock
-from benchmark.practice import replay
+from research.v06.practice import replay
 
 
 class TransferTests(unittest.TestCase):

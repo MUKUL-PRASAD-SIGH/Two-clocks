@@ -1,5 +1,5 @@
 """Untimed, isolated full-vocabulary check. No probe state enters a replay."""
-from submission import PiecewiseDecode
+from research.v06.submission import PiecewiseDecode
 
 
 def verify(ctx):
@@ -51,7 +51,7 @@ def verify(ctx):
 def measure_decode(ctx):
     """Separate local diagnostic after the official-shaped timed replays."""
     import torch
-    from submission import make_engine
+    from research.v06.submission import make_engine
     from statistics import median
     from time import perf_counter
     records=[]
@@ -89,7 +89,7 @@ def measure_decode(ctx):
 def verify_prefix(ctx):
     """Probe real DynamicCache branches. No data or KV outlives these calls."""
     import torch
-    from submission import fork_prefix
+    from research.v06.submission import fork_prefix
     with torch.inference_mode():
         decoder = PiecewiseDecode(ctx.target, ctx.device)
 
@@ -138,7 +138,7 @@ def measure_prefix(ctx):
     import torch
     from time import perf_counter
     from statistics import median
-    from submission import fork_prefix
+    from research.v06.submission import fork_prefix
     with torch.inference_mode():
         x = torch.tensor([[41]*128], dtype=torch.long, device=ctx.device)
 

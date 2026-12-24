@@ -33,6 +33,10 @@ def verify_v17():
     receipt = Path("results/v17/public/TwoClock_V17_primary_170001_eowu4xc.zip")
     with ZipFile(receipt) as run, ZipFile("labs/v17/TwoClock_V17_Lab.zip") as lab:
         source = lab.read("submission.py")
+        if Path("submission.py").read_bytes() != source:
+            raise ValueError("Root adapter differs from V17")
+        if Path("results/practice.json").read_bytes() != run.read("results/practice.json"):
+            raise ValueError("Judge JSON differs from V17")
         for name in ("submission.py", "results/submission.py"):
             if run.read(name) != source:
                 raise ValueError(f"V17 lab differs from {name}")

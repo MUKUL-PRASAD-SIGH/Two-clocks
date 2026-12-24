@@ -14,3 +14,6 @@ __pycache__/
 !/results/v1[567]/*/*.zip
 !/labs/v1[67]/TwoClock_V1[67]_Lab.zip
 /results/practice.json
+
+/reruns/
+/results/v6_rerun.json

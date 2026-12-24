@@ -1,6 +1,6 @@
 # Raw measurements
 
-Public practice, repeat downloads and synthetic studies are listed separately within each version. The generated working file `practice.json` is outside the archive. Run `python -m benchmark.practice` from the repository root to generate V6 output. Never replace a versioned receipt.
+Public practice, repeat downloads and synthetic studies are listed separately within each version. The [judge JSON](practice.json) is the unmodified results/practice.json member of the [V17 run](v17/public/TwoClock_V17_primary_170001_eowu4xc.zip). Run `python -m benchmark.practice` from the repository root in a disposable checkout to generate full V17 output under reruns/ and replace the working JSON after validation. Never replace a versioned receipt.
 
 [Project](../README.md) · [Version history](../docs/history.md) · [Provenance](../evidence/README.md)
 

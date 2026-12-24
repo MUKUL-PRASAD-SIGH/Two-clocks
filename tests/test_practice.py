@@ -2,8 +2,8 @@ import json
 import unittest
 from pathlib import Path
 from benchmark.prepare_inputs import prepare
-from benchmark.practice import replay, metrics, p95
-from submission import Engine
+from research.v06.practice import replay, metrics, p95
+from research.v06.submission import Engine
 from tests.test_engine import fake,req
 
 

@@ -2,8 +2,8 @@
 import json
 from pathlib import Path
 from research.simulate import rows
-from submission import Engine
-from benchmark.practice import replay,metrics
+from research.v06.submission import Engine
+from research.v06.practice import replay,metrics
 
 def replay_costs(mode, costs, trace):
     now=0.

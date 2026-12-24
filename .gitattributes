@@ -11,3 +11,5 @@ docs/study/TwoClock_Blue_Paper.html -text
 submission.py -text
 benchmark/requirements*.txt -text
 benchmark/fixtures/** -text
+
+research/v06/submission.py -text

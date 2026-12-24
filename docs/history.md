@@ -4,6 +4,8 @@
 
 The project tracks two delays. Prompt processing determines when a new request gets its first token. Each extra prompt block can also delay the next token for a running request. The versions below change how the engine shares one T4 between those two jobs.
 
+The owner selected [V17](checkpoints/v17/status.md) for the final submission. The root adapter and judge JSON match its measured public panel.
+
 ## How to read the runs
 
 Each row below uses the optimized arm of its own JSON file through V14. Later rows identify their arm and panel explicitly. B is Burst p95 time to first token. P is Pressure p95 of the largest consecutive gap per steady stream. Values are medians in milliseconds across three replays. Compare arms within a session before attributing a difference to code. The suffix `_repeat` identifies a separate download originally named `(1)`. It makes no claim about run order.
@@ -74,4 +76,4 @@ Each row below uses the optimized arm of its own JSON file through V14. Later ro
 
 ## What remains open
 
-The V17 bundle covers the two public traces in one session. Repeat on independent hardware sessions, examine delayed streams and memory, and retain negative or partial runs. Keep any synthetic recovery probe separate from public measurements. No hidden-suite result or final selection follows from this archive.
+The V17 bundle covers the two public traces in one session. Repeat on independent hardware sessions, examine delayed streams and memory, and retain negative or partial runs. Keep any synthetic recovery probe separate from public measurements. The selection is an owner decision. Hidden-suite performance remains unknown.

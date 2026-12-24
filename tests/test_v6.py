@@ -5,8 +5,8 @@ from collections import Counter
 from types import SimpleNamespace as Obj
 from unittest.mock import patch
 
-from benchmark.practice import build
-from submission import Engine, fork_prefix
+from research.v06.practice import build
+from research.v06.submission import Engine, fork_prefix
 from tests.test_engine import req, fake, predict
 
 
@@ -116,7 +116,7 @@ class V6Tests(unittest.TestCase):
                 yield
             import torch
             torch.inference_mode=inference
-            with patch('submission.PiecewiseDecode'):
+            with patch('research.v06.submission.PiecewiseDecode'):
                 for mode in ('optimized','ablation','v5','baseline'):
                     e=build(ctx,mode)
                     self.assertEqual(e.fork is not None,mode=='optimized')

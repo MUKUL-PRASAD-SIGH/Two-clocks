@@ -12,4 +12,6 @@ Run `python -B -m unittest -q` from the repository root. The suite uses CPU stan
 
 [Archive](archive/) preserves historical test files by version. Some require their original lab, matching adapter or notebook. They are excluded from normal discovery. Earlier [test logs](../evidence/test-logs/) describe the environment in which those runs were collected.
 
-For V17, extract the [source package](../labs/v17/TwoClock_V17_Lab.zip) into an empty directory. Run the same unittest command inside that directory to execute its 16 CPU tests.
+[V17 packaging tests](test_v17.py) check receipt corruption, launch isolation and run all 16 lab tests in a temporary directory. Engine, practice and V4–V6 regression tests import the preserved V6 modules. The oracle and graph segment tests use root V17.
+
+To run the lab alone, extract the [source package](../labs/v17/TwoClock_V17_Lab.zip) into an empty directory. Run the same unittest command inside that directory to execute its 16 CPU tests.

@@ -1,5 +1,7 @@
 # Offline experiments
 
+The original [V6 adapter](v06/submission.py) and driver now live together. Use `python -B -m benchmark.compare results/v06/practice_v6.json` for the historical audit.
+
 Run modules from the repository root with Python 3.10 or newer. The scheduling studies use modeled costs. The only recorded GPU measurements live in the [run archive](../results/).
 
 | Command | Purpose |

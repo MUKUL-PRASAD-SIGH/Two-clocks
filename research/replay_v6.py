@@ -2,8 +2,8 @@
 import random,json
 from pathlib import Path
 from statistics import median
-from benchmark.practice import replay,metrics
-from submission import Engine
+from research.v06.practice import replay,metrics
+from research.v06.submission import Engine
 from research.simulate import rows
 
 def public(name):

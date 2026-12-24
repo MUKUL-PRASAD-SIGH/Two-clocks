@@ -3,8 +3,8 @@ import json
 from statistics import median
 from pathlib import Path
 from research.simulate import rows
-from submission import Engine
-from benchmark.practice import metrics, replay
+from research.v06.submission import Engine
+from research.v06.practice import metrics, replay
 
 
 def reconstruct(trace, record, share):

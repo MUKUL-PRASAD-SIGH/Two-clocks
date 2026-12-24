@@ -5,12 +5,12 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
-from submission import Engine, make_engine
+from research.v06.submission import Engine, make_engine
 from research.simulate import rows
 from research.sensitivity_v4 import reconstruct,project
 from tests.test_engine import fake,req
 from tests.test_practice import Clock
-from benchmark.practice import replay
+from research.v06.practice import replay
 
 
 class V4Tests(unittest.TestCase):

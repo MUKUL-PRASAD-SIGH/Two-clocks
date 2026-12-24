@@ -9,10 +9,10 @@ from types import SimpleNamespace as Obj
 import unittest
 from unittest.mock import patch
 
-from benchmark import practice
-from benchmark import preflight
-from benchmark import compare
-from submission import Engine
+from research.v06 import practice
+from research.v06 import preflight
+from research.v06 import compare
+from research.v06.submission import Engine
 from tests.test_engine import fake
 from tests.test_practice import Clock
 
@@ -61,22 +61,22 @@ class DriverTest(unittest.TestCase):
                 Path('benchmark/fixtures').mkdir(parents=True)
                 Path('benchmark/fixtures/public-workloads.json').write_bytes(fixture)
                 practice.main()
-                file=Path('results/practice.json')
+                file=Path('results/v6_rerun.json')
                 self.assertFalse(file.with_suffix('.partial').exists())
                 data=json.loads(file.read_text())
                 self.assertEqual(data['environment']['gpu'],'synthetic T4')
                 # Exercise validation in a temporary directory only.
                 Path('reference_extract.json').write_bytes(file.read_bytes())
-                compare.main()
+                compare.main(file)
                 trial=data['workloads']['pressure']['optimized']['trials'][0]
                 trial['reused_tokens']+=1
                 file.write_text(json.dumps(data))
                 with self.assertRaisesRegex(ValueError,'prompt token accounting'):
-                    compare.main()
+                    compare.main(file)
                 trial['reused_tokens']-=1
                 next(iter(trial['token_ids'].values()))[0]+=1
                 file.write_text(json.dumps(data))
                 with self.assertRaisesRegex(ValueError,'first difference'):
-                    compare.main()
+                    compare.main(file)
             finally:
                 os.chdir(original)
