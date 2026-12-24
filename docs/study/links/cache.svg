@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="46" viewBox="0 0 174 46" role="img" aria-labelledby="title">
+  <title id="title">Cache copy</title>
+  <rect x="2" y="3" width="170" height="40" rx="9" fill="#101f34" stroke="#344b68"/>
+  <g transform="translate(14 13.399999999999999) scale(0.8)" fill="none" color="#66efce" stroke="#66efce" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="41" y="28" font-size="14" font-weight="700" fill="#f4f8ff">Cache copy</text>
+  </g>
+  <path transform="translate(148 18)" d="M0 10 10 0M1 0h9v9" stroke="#66efce" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

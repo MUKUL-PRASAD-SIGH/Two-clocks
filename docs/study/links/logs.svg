@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="46" viewBox="0 0 174 46" role="img" aria-labelledby="title">
+  <title id="title">CPU logs</title>
+  <rect x="2" y="3" width="170" height="40" rx="9" fill="#101f34" stroke="#344b68"/>
+  <g transform="translate(14 13.399999999999999) scale(0.8)" fill="none" color="#ffbe6a" stroke="#ffbe6a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m7 0h4"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="41" y="28" font-size="14" font-weight="700" fill="#f4f8ff">CPU logs</text>
+  </g>
+  <path transform="translate(148 18)" d="M0 10 10 0M1 0h9v9" stroke="#ffbe6a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

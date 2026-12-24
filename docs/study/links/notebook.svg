@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="46" viewBox="0 0 174 46" role="img" aria-labelledby="title">
+  <title id="title">V17 notebook</title>
+  <rect x="2" y="3" width="170" height="40" rx="9" fill="#66efce" stroke="#38cdb3"/>
+  <g transform="translate(14 13.399999999999999) scale(0.8)" fill="none" color="#0b2430" stroke="#0b2430" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="41" y="28" font-size="14" font-weight="700" fill="#0b2430">V17 notebook</text>
+  </g>
+  <path transform="translate(148 18)" d="M0 10 10 0M1 0h9v9" stroke="#0b2430" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

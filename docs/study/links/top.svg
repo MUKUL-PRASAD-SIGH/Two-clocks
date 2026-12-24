@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="46" viewBox="0 0 174 46" role="img" aria-labelledby="title">
+  <title id="title">Back to top</title>
+  <rect x="2" y="3" width="170" height="40" rx="9" fill="#101f34" stroke="#344b68"/>
+  <path d="M17 20l6-6 6 6M23 14v13M16 31h14" stroke="#66efce" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="41" y="28" font-size="14" font-weight="700" fill="#f4f8ff">Back to top</text>
+  </g>
+  <path transform="translate(148 18)" d="M5 10V0M0 5l5-5 5 5" stroke="#66efce" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

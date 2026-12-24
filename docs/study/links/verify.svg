@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="46" viewBox="0 0 174 46" role="img" aria-labelledby="title">
+  <title id="title">Offline checks</title>
+  <rect x="2" y="3" width="170" height="40" rx="9" fill="#101f34" stroke="#344b68"/>
+  <g transform="translate(14 13.399999999999999) scale(0.8)" fill="none" color="#66efce" stroke="#66efce" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="m8.5 14 2.5 2.5 4.5-5"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="41" y="28" font-size="14" font-weight="700" fill="#f4f8ff">Offline checks</text>
+  </g>
+  <path transform="translate(148 18)" d="M5 0v10M0 5l5 5 5-5" stroke="#66efce" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

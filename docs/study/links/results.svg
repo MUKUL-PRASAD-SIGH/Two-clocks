@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="76" viewBox="0 0 236 76" role="img" aria-labelledby="title">
+  <title id="title">Results — Compare V17 with FIFO</title>
+  <rect x="2" y="3" width="232" height="70" rx="13" fill="#101f34" stroke="#344b68"/>
+  <rect x="14" y="18" width="40" height="40" rx="11" fill="#66efce" opacity=".12"/>
+  <g transform="translate(22 26) scale(1)" fill="none" color="#66efce" stroke="#66efce" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="65" y="34" font-size="17" font-weight="700" fill="#f4f8ff">Results</text>
+    <text x="65" y="53" font-size="12.5" fill="#b9cbe0">Compare V17 with FIFO</text>
+  </g>
+  <path transform="translate(210 22)" d="M5 0v10M0 5l5 5 5-5" stroke="#66efce" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

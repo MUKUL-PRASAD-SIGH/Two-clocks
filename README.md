@@ -1,15 +1,18 @@
+<a name="top"></a>
+
 <h1 align="center"><img width="100%" src="docs/study/two-clocks.svg" alt="Drafts on Two Clocks — one GPU, four live streams. Six other streams emit tokens while s0 waits 392.24 ms."></h1>
 
 <p align="center"><strong>Mukul Prasad</strong> · Individual entry · Algorithmic Inference &amp; LLM Theory<br>
 Qwen2.5-1.5B · NVIDIA Tesla T4 · Exact greedy inference</p>
 
 <p align="center">
-<a href="#the-missing-token">The mystery</a> ·
-<a href="#the-results">Results</a> ·
-<a href="#inside-the-engine">How it works</a> ·
-<a href="#reproduce-on-a-hosted-t4">Run V17</a> ·
-<a href="#experiment-log">All 17 versions</a> ·
-<a href="#iicpc-submission-checklist">IICPC</a>
+  <a href="#the-missing-token"><img src="docs/study/links/mystery.svg" alt="The mystery - Trace the 392 ms pause" width="236"></a>
+  <a href="#the-results"><img src="docs/study/links/results.svg" alt="Results - Compare V17 with FIFO" width="236"></a>
+  <a href="#inside-the-engine"><img src="docs/study/links/engine.svg" alt="How it works - Follow a request" width="236"></a>
+  <br>
+  <a href="#reproduce-on-a-hosted-t4"><img src="docs/study/links/run.svg" alt="Run V17 - Set up a Colab T4" width="236"></a>
+  <a href="#experiment-log"><img src="docs/study/links/versions.svg" alt="All 17 versions - Explore the experiments" width="236"></a>
+  <a href="#iicpc-submission-checklist"><img src="docs/study/links/iicpc.svg" alt="IICPC checklist - Review submission tasks" width="236"></a>
 </p>
 
 ## The missing token
@@ -35,7 +38,12 @@ Giving existing streams priority sounds like the obvious fix. In V2, their worst
 
 ![V17 against FIFO on the two public traces](docs/study/public-comparison.svg)
 
-[Judge JSON](results/practice.json) · [Full six-arm run](results/v17/public/TwoClock_V17_primary_170001_eowu4xc.zip) · [V17 checkpoint](docs/checkpoints/v17/status.md) · [Scoring rules](docs/track/evaluation.md)
+<p align="center">
+  <a href="results/practice.json"><img src="docs/study/links/json.svg" alt="Practice JSON" width="166"></a>
+  <a href="results/v17/public/TwoClock_V17_primary_170001_eowu4xc.zip"><img src="docs/study/links/panel.svg" alt="Full run ZIP" width="166"></a>
+  <a href="docs/checkpoints/v17/status.md"><img src="docs/study/links/checkpoint.svg" alt="V17 notes" width="166"></a>
+  <a href="docs/track/evaluation.md"><img src="docs/study/links/scoring.svg" alt="Scoring rules" width="166"></a>
+</p>
 
 All **5,472 token positions** in the 18 judge-facing replays matched the local V1 reference. All public guards passed. The full panel includes 18 more replays of V12, V14 and V16. These numbers come from one public T4 session. Hidden-suite results remain unknown.
 
@@ -61,6 +69,13 @@ Each row gives medians over three replays. Exactness counts whole requests acros
 
 ## Inside the engine
 
+<p align="center">
+  <a href="submission.py"><img src="docs/study/links/source.svg" alt="View engine" width="166"></a>
+  <a href="submission.py#L929"><img src="docs/study/links/cache.svg" alt="Cache copy" width="166"></a>
+  <a href="tests/"><img src="docs/study/links/tests.svg" alt="CPU tests" width="166"></a>
+  <a href="research/v06/submission.py"><img src="docs/study/links/rollback.svg" alt="V6 rollback" width="166"></a>
+</p>
+
 1. [Engine.step](submission.py#L479) admits up to eight requests and queues overflow. Each trial starts with fresh state.
 2. [Prefix reuse](submission.py#L156) uses only arrived prompts. V17 keeps the attention cache on the GPU and shares work within a replay.
 3. [Prompt scheduling](submission.py#L299) estimates the cost of intermediate and final prompt blocks separately. The 185 ms gap target guides scheduling. A request can still exceed it.
@@ -79,11 +94,20 @@ Each row gives medians over three replays. Exactness counts whole requests acros
 
 The optimized Pressure steady gap was 0.39 ms higher than the ablation. Its delayed maximum fell from 198.72 to 196.53 ms. Burst showed zero phase checks, so the 42.69 ms difference in Burst first-token p95 cannot establish a recovery benefit.
 
-[Inspect the cache copy](submission.py#L929) · [Browse CPU tests](tests/) · [V6 rollback](research/v06/submission.py)
-
 </details>
 
 ## Reproduce on a hosted T4
+
+<p align="center">
+  <a href="Notebooks/v17/TwoClock_V17_T4.ipynb"><img src="docs/study/links/notebook.svg" alt="V17 notebook" width="166"></a>
+  <a href="labs/v17/TwoClock_V17_Lab.zip"><img src="docs/study/links/lab.svg" alt="V17 lab ZIP" width="166"></a>
+  <a href="benchmark/README.md"><img src="docs/study/links/guide.svg" alt="Setup guide" width="166"></a>
+  <a href="#verify-offline"><img src="docs/study/links/verify.svg" alt="Offline checks" width="166"></a>
+</p>
+
+**Run from the repository** for the official canary and phase checks. For a standalone public replay, open the V17 notebook or extract the V17 lab ZIP into an empty directory.
+
+### Prepare the T4
 
 Use a fresh Colab T4 with internet access. From the repository root, run these commands in order. Setup replaces runtime packages and removes TorchAudio. Keep assertions enabled and stop if a check fails.
 
@@ -96,7 +120,9 @@ python -m benchmark.check_phases
 
 The first check uses [synthetic scores](benchmark/fixtures/adapter-canary.json) to test ties and EOS. The [official PS1 canary](benchmark/fixtures/public-oracle.json) is a small known-answer test. Baseline, ablation and optimized must each produce `[16, 13, 220, 16]` from the same 16-token prompt. The archived V17 run has no official canary result. All three modes passed in the [separate T4 repeat](docs/checkpoints/v17/status.md#t4-repeat-d60v8sto).
 
-**Run the public benchmark** in a new, isolated lab. The launcher checks that the root adapter matches the pinned source, starts the six-arm panel, then audits its JSON. It prints the output path under `reruns/v17-*/lab/results/`. Keep that directory even if a run stops early. After a successful audit it backs up the previous JSON alongside the isolated lab and replaces `results/practice.json`. Use a disposable checkout for reproduction. The archive verification and packaging test expect the original V17 ZIP member at that path and flag fresh timings as changes.
+### Run the public benchmark
+
+Use a disposable checkout for this step. The launcher checks that the root adapter matches the pinned source, starts the six-arm panel, then audits its JSON. It prints the output path under `reruns/v17-*/lab/results/`. Keep that directory even if a run stops early. After a successful audit it backs up the previous JSON alongside the isolated lab and replaces `results/practice.json`. The archive verification and packaging test expect the original V17 ZIP member at that path and flag fresh timings as changes.
 
 ```sh
 python -m benchmark.practice
@@ -147,9 +173,13 @@ For the V6 scheduling projections run `python -B -m research.replay_v6`, `python
 <details>
 <summary><strong>V17 · six variants, 36 replays and standalone reproduction</strong></summary>
 
-[Public comparison chart](docs/study/public-comparison.svg)
+<p align="center">
+  <a href="docs/study/public-comparison.svg"><img src="docs/study/links/chart.svg" alt="View chart" width="166"></a>
+  <a href="results/v17/public/TwoClock_V17_primary_170001_eowu4xc.zip"><img src="docs/study/links/panel.svg" alt="Full run ZIP" width="166"></a>
+  <a href="research/plot_public.py"><img src="docs/study/links/plot.svg" alt="Chart source" width="166"></a>
+</p>
 
-*Public practice on one T4. Each bar uses its own workload's FIFO scale. [Measured run](results/v17/public/TwoClock_V17_primary_170001_eowu4xc.zip) · [Chart source](research/plot_public.py)*
+*Each bar uses its workload’s FIFO scale.*
 
 One public Tesla T4 session, seed 170001. Each of six arms ran three times on each of two workloads. All 36 recorded exact fractions were 1.0 and all 12 arm/workload summaries passed the public guards. These are local measurements. Hidden traces, the organizer's oracle and judge communication overhead remain unverified.
 
@@ -222,11 +252,22 @@ B is Burst TTFT p95 and P is Pressure steady gap p95, both in milliseconds. Each
 
 </details>
 
-[CPU logs](evidence/test-logs/) · [Replay tables](evidence/tables/) · [Simulation outputs](evidence/simulations/) · [File provenance](evidence/README.md)
+<p align="center">
+  <a href="evidence/test-logs/"><img src="docs/study/links/logs.svg" alt="CPU logs" width="166"></a>
+  <a href="evidence/tables/"><img src="docs/study/links/tables.svg" alt="Replay tables" width="166"></a>
+  <a href="evidence/simulations/"><img src="docs/study/links/simulation.svg" alt="Simulations" width="166"></a>
+  <a href="evidence/README.md"><img src="docs/study/links/provenance.svg" alt="File origins" width="166"></a>
+</p>
 
 Additional synthetic Studies 01–09 are organized separately on the [research branch](https://github.com/MUKUL-PRASAD-SIGH/Two-clocks/tree/research/studies). They cover 16 GPU bundles and 816 trace/arm medians, from recovery and request order through selective prefill. These observations use different workloads and stay outside the IICPC practice comparison.
 
 ## IICPC submission checklist
+
+<p align="center">
+  <a href="docs/track/problem-statement.md"><img src="docs/study/links/brief.svg" alt="Track brief" width="166"></a>
+  <a href="docs/track/evaluation.md"><img src="docs/study/links/scoring.svg" alt="Scoring rules" width="166"></a>
+  <a href="docs/track/"><img src="docs/study/links/files.svg" alt="Track files" width="166"></a>
+</p>
 
 - [x] [README](README.md), [judge factory](submission.py) and [additional dependencies](requirements.txt) are at the root.
 - [x] [Raw practice output](results/practice.json) matches the V17 run ZIP. All 18 judge-facing trials passed offline checks.
@@ -268,3 +309,7 @@ Additional synthetic Studies 01–09 are organized separately on the [research b
 ## Credits and AI assistance
 
 IICPC supplied the contract, fixtures, starter materials and setup. The implementation uses Qwen, [PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE) and [Transformers](https://github.com/huggingface/transformers/blob/main/LICENSE). Weights are downloaded separately. OpenAI tools assisted with code, experiments, analysis, documentation and archive organization.
+
+<p align="center">
+  <a href="#top"><img src="docs/study/links/top.svg" alt="Back to top" width="166"></a>
+</p>
